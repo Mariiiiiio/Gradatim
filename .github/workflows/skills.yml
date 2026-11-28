@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        domain: [it-infra, bom, logistics]
+        domain: [it-infra, bom, logistics, irrigation]
         db: [mysql, postgresql]
         include:
           - db: mysql

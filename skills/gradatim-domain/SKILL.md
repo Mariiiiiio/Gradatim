@@ -10,7 +10,7 @@ Every other Gradatim skill reads one file, `domain.yaml`. Get it right first.
 ## Steps
 
 1. Find out from the user, in their words: the levels from root to leaf, the spreadsheet's column headers exactly as written, which column splits the data into zones (site, region, environment, plant), and which extra columns belong to which level.
-2. Copy the closest example from `examples/` (relative to this skill's directory): `it-infra.yaml`, `bom.yaml`, `logistics.yaml`. Edit it. Do not write one from scratch.
+2. Copy the closest example from `examples/` (relative to this skill's directory): `it-infra.yaml`, `bom.yaml`, `logistics.yaml`, or `irrigation.yaml` (Chinese column headers). Edit it. Do not write one from scratch.
 3. Validate. Needs `pip install pyyaml jsonschema`.
    ```
    python scripts/domain.py path/to/domain.yaml

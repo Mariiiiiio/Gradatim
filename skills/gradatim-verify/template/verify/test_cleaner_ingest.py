@@ -37,6 +37,17 @@ def issue_codes(issues):
     return sorted({i.code for i in issues})
 
 
+
+def respell(header: str) -> str:
+    """A spelling the cleaner must still recognise: other letter case, or doubled inner spacing.
+
+    Scripts without letter case (Chinese, Japanese, Korean) and single-word headers have no such spelling.
+    """
+    swapped = header.swapcase()
+    if swapped != header:
+        return swapped
+    return header.replace(" ", "  ") if " " in header.strip() else header
+
 class CellTest(SimpleTestCase):
     def test_empty_spellings_and_excel_numbers(self):
         for raw in (None, "", "   ", "nan", "NaN", "None", "　"):
@@ -92,13 +103,15 @@ class CleanWorkbookTest(SimpleTestCase):
     def test_unknown_missing_and_respelled_headers_are_reported_by_name(self):
         dom = self.dom
         dropped = dom.path[1].column
-        headers = [h.upper() if h == self.first else h for h in dom.headers if h != dropped] + ["Mystery"]
+        respelled = {h: respell(h) for h in dom.headers if h != dropped and respell(h) != h}
+        headers = [respelled.get(h, h) for h in dom.headers if h != dropped] + ["Mystery"]
         res = clean_workbook(workbook(headers, [[ZONE] + ["X"] * (len(headers) - 1)]), dom)
         self.assertTrue(res.ok)
         by_code = {(i.code, i.column) for i in res.issues}
         self.assertIn(("unknown_column", "Mystery"), by_code)
         self.assertIn(("missing_column", dropped), by_code)
-        self.assertIn(("renamed_column", self.first), by_code)
+        for canon in respelled:
+            self.assertIn(("renamed_column", canon), by_code)
         self.assertNotIn("Mystery", res.rows[0].values)
 
     def test_missing_zone_column_is_fatal(self):

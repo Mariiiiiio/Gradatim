@@ -156,4 +156,4 @@ if __name__ == "__main__":
     print(f"ok  {dom.name}: {len(dom.categories)} categories, {len(dom.path)} path columns, "
           f"{len(dom.attributes)} attributes")
     print("    export headers:", ", ".join(dom.headers))
-    print("    example id:", dom.compose_id("CODE-1", "Z1", dom.categories[0].key))
+    print("    example id for code CODE-1 in zone Z1:", dom.compose_id("CODE-1", "Z1", dom.categories[0].key))

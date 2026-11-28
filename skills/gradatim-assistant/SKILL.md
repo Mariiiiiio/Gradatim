@@ -42,6 +42,12 @@ python manage.py test verify
 
 Intents are search, path (upstream), impact (downstream), relationship (shared upstream of two nodes) and change_log. Codes resolve in order: exact node ID, exact code in any zone, then prefix. A prefix that stops at a separator wins (`ABC-1` finds `ABC-1-X`, not `ABC-10`). A code found in several zones comes back as candidates. A zone named in the question narrows them.
 
+## Asking questions
+
+- Category labels from `domain.yaml` (both `en` and `zh-TW`) are recognised automatically; `assistant.synonyms` only adds extra words. Avoid one-character synonyms, which match inside other words.
+- When the ID template contains `{zone}`, the same code exists in several zones and a bare code comes back `ambiguous` with candidates. Name the zone or the full ID: 「Z1 的 PUM001 停機會影響哪些苗床？」 or `what breaks if Z1-pump-PUM001 fails?`.
+- An impact answer lists every downstream node with counts per category. It is not filtered to the category named in the question.
+
 ## Three read-only layers
 
 1. **Database account.** The `assistant_ro` alias logs in as a SELECT-only account. The database itself refuses INSERT, UPDATE, DELETE and CREATE from it (MySQL errno 1142, PostgreSQL SQLSTATE 42501).
@@ -63,4 +69,4 @@ After a change, run `python manage.py test verify` on both databases (the `grada
 
 ## 中文摘要
 
-`assistant` 模組以規則解析中英文問題，不呼叫任何模型或外部網路。它只讀不寫，有三層防護。第一層是唯讀資料庫帳號，資料庫本身就會拒絕寫入。第二層是 `readonly_scope()` 內的路由器，任何 ORM 寫入都會丟出例外，但 session、登入與助理自己的紀錄仍走預設連線。第三層是先拒絕含寫入意圖的問題，完全不查詢資料庫。產生專案時加上 `--modules core,assistant`，設定 `ASSISTANT_DB_USER` 與 `ASSISTANT_DB_PASSWORD` 後執行 `python manage.py setup_readonly_role`（可重複執行）。加上 `--assistant-external` 會多開 Direct Line 權杖端點，密鑰只留在伺服器端。關鍵字請加在 `assistant/lexicon.py`。修改後須在兩種資料庫上執行 `python manage.py test verify`。
+`assistant` 模組以規則解析中英文問題，不呼叫任何模型或外部網路。它只讀不寫，有三層防護。第一層是唯讀資料庫帳號，資料庫本身就會拒絕寫入。第二層是 `readonly_scope()` 內的路由器，任何 ORM 寫入都會丟出例外，但 session、登入與助理自己的紀錄仍走預設連線。第三層是先拒絕含寫入意圖的問題，完全不查詢資料庫。產生專案時加上 `--modules core,assistant`，設定 `ASSISTANT_DB_USER` 與 `ASSISTANT_DB_PASSWORD` 後執行 `python manage.py setup_readonly_role`（可重複執行）。加上 `--assistant-external` 會多開 Direct Line 權杖端點，密鑰只留在伺服器端。關鍵字請加在 `assistant/lexicon.py`。若 ID 規則含 `{zone}`，同一代號會出現在多個地區，提問時要指明地區或完整 ID（例如「Z1 的 PUM001 停機會影響哪些苗床？」），否則會回傳候選清單；影響範圍會列出全部下游並依類別計數，不會只篩出問題提到的類別。修改後須在兩種資料庫上執行 `python manage.py test verify`。

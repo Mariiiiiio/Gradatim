@@ -42,6 +42,8 @@ Environment: `GRADATIM_INGEST_DIR` (uploads and exports; default `var/ingest` ne
 5. Matches headers ignoring case and spacing. Missing and unknown columns are reported by name. A missing zone column, or no path column at all, stops the import.
 6. For each row, the filled path columns in order form a chain. Each code becomes `compose_id(code, zone, category)`, and consecutive members become edges. An attribute goes to the row's node of the attribute's category. A different value for the same node in a later row wins and is reported.
 
+`import_sheet` runs the job in the calling process, so no worker is needed; uploads from the web page go through the queue and show live progress there. Export writes one row per root-to-sink path. A node that feeds several children appears in several rows, so an export usually has more rows than the sheet that was imported. That is expected, and re-importing it gives the identical graph.
+
 ## Invariants
 
 - One write path. Import writes only through `core.services.bulk_load` and `remove_zone`. One import shares one `group_key`, so a `full`-audit import restores as one operation from the change log.
@@ -74,5 +76,7 @@ After a change, run `python manage.py test verify` on both databases (the `grada
 ---
 
 ## 中文摘要
+
+`import_sheet` 在當下的程序內執行，不需要 worker；從網頁上傳則走任務佇列並顯示進度。匯出是每條「根到末端」的路徑一列，同一節點供應多個下游時會出現在多列，所以匯出列數通常多於匯入列數，這是正常的，再匯入會得到完全相同的圖。
 
 `ingest` 模組負責試算表與圖之間的轉換。匯入會先清理 .xlsx：解除合併儲存格並補值、把空白、`nan`、`None` 視為空值、`50.0` 轉成 `50`、移除空白列與合計列，並逐欄核對欄名。之後依路徑欄位的順序建立節點與邊，一律經 `core.services` 寫入。每 250 列為一批，被拒的批次改為逐列重試，所以單一壞列只會成為一筆問題（附列號），不會讓整份匯入失敗。匯出由記憶體快照產生，每條根到末端的路徑一列；報告顯示 `lossless` 時，重新匯入可得到完全相同的圖。工作佇列存在資料庫，以 `SKIP LOCKED` 認領，具心跳、逾時回收、取消與前後健康檢查。啟用方式是在產生器加上 `--modules core,ingest`，並執行 `python manage.py run_worker`。
