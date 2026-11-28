@@ -1,0 +1,27 @@
+<div id="job" {% if not job.is_finished %}hx-get="{% url 'ingest_job_status' job.pk %}" hx-trigger="every 1s" hx-swap="outerHTML"{% endif %}>
+  <p><span class="tag">{{ job.status }}</span> {{ job.message }}{% if job.cancel_requested and not job.is_finished %} · cancelling…{% endif %}</p>
+  {% if not job.is_finished %}
+  <p><progress max="100" value="{{ job.progress }}">{{ job.progress }}%</progress> {{ job.progress }}%</p>
+  <form hx-post="{% url 'ingest_job_cancel' job.pk %}" hx-target="#job" hx-swap="outerHTML" hx-confirm="Cancel this job?">
+    <button class="danger">Cancel</button></form>
+  {% endif %}
+  {% if job.error %}<div class="notice">{{ job.error }}</div>{% endif %}
+  {% if job.options %}<p class="muted">mode {{ job.options.mode }}{% if job.options.zone %} · zone {{ job.options.zone }}{% endif %}{% if job.options.dry_run %} · dry run{% endif %} · audit {{ job.options.audit }}</p>{% endif %}
+  {% if job.counts %}
+  <table>{% for k, v in job.counts.items %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}</table>
+  {% endif %}
+  {% if health %}
+  <h2>Graph health</h2>
+  <table><tr><th></th><th>before</th><th>after</th></tr>
+    {% for k, b, a in health %}<tr><th>{{ k }}</th><td>{{ b }}</td><td>{{ a|default_if_none:"–" }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+  {% if job.kind == "export" and job.status == "done" %}<p><a href="{% url 'ingest_job_download' job.pk %}">Download the workbook</a></p>{% endif %}
+  {% if issues_total %}
+  <h2>Issues ({{ issues_total }})</h2>
+  <p><a href="{% url 'ingest_job_issues_csv' job.pk %}">Download all as CSV</a>{% if issues_truncated %} · showing the first {{ issues|length }}{% endif %}</p>
+  <table><tr><th>Row</th><th>Column</th><th>Severity</th><th>Code</th><th>Message</th></tr>
+    {% for i in issues %}<tr><td>{{ i.row|default_if_none:"" }}</td><td>{{ i.column }}</td><td class="{% if i.severity == 'error' %}bad{% endif %}">{{ i.severity }}</td><td>{{ i.code }}</td><td>{{ i.message }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+</div>

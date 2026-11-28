@@ -14,6 +14,8 @@ The `core` app is in every generated project. Its code lives in `template/` and 
 | Domain rules (levels, IDs, columns) | `core.registry.get_domain()`; never rebuild these rules |
 | Upstream, downstream, shared upstream, roots, path counts, tree groups | `core.graph.get_graph()` |
 | Any write to nodes or edges | `core.services`; nothing else writes `Node` or `Edge` |
+| Chunked loads that restore as one | `bulk_load(..., group_key=...)`; `remove_zone(zone, ...)` deletes a zone under the same key |
+| Header link from an optional app | `nav = (label, url_name, role)` on its `AppConfig` |
 | Graph health | `core.integrity.run_all()`, `python manage.py integrity_check` (non-zero exit on problems) |
 | Demo data | `python manage.py seed_demo` (idempotent) |
 | Read API (session auth) | `/api/graph/{node,ancestors,descendants,upstream-paths}/<id>/`, `/api/graph/common-upstream/?a=&b=`, `/api/graph/roots/`, `/api/graph/search/?q=` |

@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from typing import Iterable, Literal
 
 from django.db import transaction
+from django.db.models import Q
 
 from core.graph import bump_version_on_commit, get_graph
 from core.integrity import kahn_leftover, would_create_cycle
@@ -35,6 +36,15 @@ class CycleError(ServiceError):
 
 class RestoreError(ServiceError):
     pass
+
+
+AuditMode = Literal["full", "summary", "none"]
+AUDIT_MODES = ("full", "summary", "none")
+
+
+def _check_audit(audit: str) -> None:
+    if audit not in AUDIT_MODES:
+        raise ServiceError(f"audit must be one of {list(AUDIT_MODES)}")
 
 
 def new_group_key() -> str:
@@ -273,13 +283,13 @@ class BulkResult:
 
 @transaction.atomic
 def bulk_load(nodes: Iterable[dict], edges: Iterable[tuple[str, str]], actor: str,
-              audit: Literal["full", "summary"] = "full") -> BulkResult:
+              audit: AuditMode = "full", group_key: str | None = None) -> BulkResult:
     """Upsert nodes ({code, zone, category, attrs?, status?}) and add edges given as (parent_id, child_id).
 
     Hierarchy is checked per edge and cycles once over the whole resulting graph, all before any write.
+    Pass one `group_key` to several calls so a chunked load restores as one group.
     """
-    if audit not in ("full", "summary"):
-        raise ServiceError("audit must be 'full' or 'summary'")
+    _check_audit(audit)
     dom = get_domain()
     incoming: dict[str, dict] = {}
     for spec in nodes:
@@ -289,6 +299,9 @@ def bulk_load(nodes: Iterable[dict], edges: Iterable[tuple[str, str]], actor: st
                          "category": spec["category"], "status": spec.get("status", Node.Status.ACTIVE),
                          "attrs": spec.get("attrs") or {}}
     existing = {n.node_id: n for n in Node.objects.select_for_update().filter(pk__in=list(incoming))}
+    for nid, cur in existing.items():
+        if cur.category != incoming[nid]["category"]:
+            raise Conflict(f"{nid} is a {cur.category}; a load cannot make it a {incoming[nid]['category']}")
     categories = dict(Node.objects.exclude(pk__in=list(incoming)).values_list("node_id", "category"))
     categories.update({k: v["category"] for k, v in incoming.items()})
 
@@ -309,7 +322,7 @@ def bulk_load(nodes: Iterable[dict], edges: Iterable[tuple[str, str]], actor: st
     if stuck:
         raise CycleError(f"the load would leave {len(stuck)} nodes on or behind a cycle, e.g. {stuck[:5]}")
 
-    gk = new_group_key()
+    gk = group_key or new_group_key()
     full = audit == "full"
     to_create, updated = [], 0
     for nid, state in incoming.items():
@@ -330,12 +343,48 @@ def bulk_load(nodes: Iterable[dict], edges: Iterable[tuple[str, str]], actor: st
     if full:
         for p, c in new_edges:
             _audit(gk, "edge", _edge_id(p, c), "create", None, {"parent": p, "child": c}, actor)
-    else:
+    elif audit == "summary":
         _audit(gk, "batch", f"bulk_load:{gk}", "bulk", None,
                {"created_nodes": len(to_create), "updated_nodes": updated, "created_edges": len(new_edges)},
                actor)
     bump_version_on_commit()
     return BulkResult(gk, len(to_create), updated, len(new_edges))
+
+
+@dataclass(frozen=True)
+class ZoneRemoval:
+    group_key: str
+    removed_nodes: int
+    removed_edges: int
+
+
+@transaction.atomic
+def remove_zone(zone: str, actor: str, audit: AuditMode = "full", group_key: str | None = None) -> ZoneRemoval:
+    """Delete every node of a zone and every edge touching one, under one group key.
+
+    A full audit records each edge, then each node, so `restore` brings nodes back before their edges.
+    """
+    _check_audit(audit)
+    gk = group_key or new_group_key()
+    nodes = list(Node.objects.select_for_update().filter(zone=zone).order_by("node_id"))
+    edges_qs = Edge.objects.filter(Q(parent__zone=zone) | Q(child__zone=zone))
+    edges = sorted(edges_qs.values_list("parent_id", "child_id"))
+    if not nodes and not edges:
+        return ZoneRemoval(gk, 0, 0)
+    if audit == "full":
+        ChangeLog.objects.bulk_create(
+            [ChangeLog(group_key=gk, entity="edge", entity_id=_edge_id(p, c), action="delete",
+                       before={"parent": p, "child": c}, after=None, actor=actor) for p, c in edges]
+            + [ChangeLog(group_key=gk, entity="node", entity_id=n.node_id, action="delete",
+                         before=_node_state(n), after=None, actor=actor) for n in nodes],
+            batch_size=1000)
+    elif audit == "summary":
+        _audit(gk, "batch", f"remove_zone:{zone}", "bulk", None,
+               {"removed_nodes": len(nodes), "removed_edges": len(edges)}, actor)
+    edges_qs.delete()
+    Node.objects.filter(zone=zone).delete()
+    bump_version_on_commit()
+    return ZoneRemoval(gk, len(nodes), len(edges))
 
 
 def _restore_one(row: ChangeLog, actor: str, gk: str) -> None:

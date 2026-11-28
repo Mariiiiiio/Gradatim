@@ -33,10 +33,15 @@ class CoreOracleTest(TestCase):
         dom = get_domain()
         cls.id_of = {f"{c}|{code}|{z}": dom.compose_id(code, z, c) for c, code, z, _ in exp["nodes"]}
         cls.key_of = {v: k for k, v in cls.id_of.items()}
+        with cls.captureOnCommitCallbacks(execute=True):
+            cls.load_dataset(tmp, exp)
+
+    @classmethod
+    def load_dataset(cls, tmp: Path, exp: dict) -> None:
+        """How the oracle graph gets into the database. Other modules override this with their own path."""
         nodes = [{"category": c, "code": code, "zone": z, "attrs": attrs} for c, code, z, attrs in exp["nodes"]]
         edges = [(cls.id_of["|".join(a)], cls.id_of["|".join(b)]) for a, b in exp["edges"]]
-        with cls.captureOnCommitCallbacks(execute=True):
-            bulk_load(nodes, edges, actor="oracle", audit="summary")
+        bulk_load(nodes, edges, actor="oracle", audit="summary")
 
     def keys(self, ids):
         return sorted(self.key_of[i] for i in ids)

@@ -17,6 +17,7 @@
     <a href="{% url 'search' %}">Search</a>
     <a href="{% url 'tree' %}">Tree</a>
     {% if can_edit %}<a href="{% url 'node_new' %}">New node</a><a href="{% url 'changes' %}">Change log</a>{% endif %}
+    {% for label, url_name in module_nav %}<a href="{% url url_name %}">{{ label }}</a>{% endfor %}
     {% if is_admin %}<a href="/admin/">Users</a>{% endif %}
   </nav>
   <span class="muted">{{ user.get_username }} · {{ role }}</span>
