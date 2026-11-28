@@ -1,0 +1,128 @@
+<div align="center">
+<h1> Gradatim </h1>
+<img src="docs/images/hero.en.png" alt="Gradatim" width="100%"/>
+
+
+### Know what depends on what — before something breaks.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-4F46E5.svg)](LICENSE)
+![Type](https://img.shields.io/badge/type-architecture%20reference-0D9488.svg)
+![Stack](https://img.shields.io/badge/stack-Django%20·%20MySQL%20·%20HTMX-0F172A.svg)
+
+**English** · [繁體中文](README.zh-TW.md)
+</div>
+
+---
+
+## The problem
+
+In most organisations, critical dependency knowledge lives in **one enormous spreadsheet**.
+Each row describes a full path from a root asset down to a leaf, so the same upstream
+asset is copied into thousands of rows. People can read it, but nobody can quickly answer:
+
+- **Where does this asset get what it needs?** (upstream trace)
+- **If this fails, what goes down with it?** (blast radius)
+- **Do these two assets share a single point of failure?**
+- **Who changed this record, and can we undo it?**
+
+Answering by hand means filtering, cross-referencing, and hoping nothing was missed.
+
+## The solution
+
+**Gradatim** turns that spreadsheet into a **live, queryable dependency graph**.
+It gives operations, engineering and planning teams instant answers, safe audited edits,
+and a plain-language assistant. The source spreadsheet stays fully round-trippable,
+so your data is never locked in.
+
+### About the name
+
+*Gradatim* is Latin for **“step by step”**. The full name, ***Dependentia Gradatim Patefacta***,
+means *“dependencies, revealed step by step.”* That mirrors how the platform works: the tree opens
+one level at a time, and any chain can be traced one hop at a time.
+Its initials, **D · G · P**, come from the original working title, *Dependency Graph Platform*.
+
+---
+
+## Built for any dependency-heavy domain
+
+<img src="docs/images/use-cases.en.png" alt="Use cases" width="100%"/>
+
+| Domain | Typical question | Capability used |
+|---|---|---|
+| **IT & cloud infrastructure** | “If DB-01 goes down, which services break?” | Downstream impact analysis |
+| **Manufacturing BOM & supply chain** | “Supplier S1 is late. Which products are at risk?” | Multi-level impact across the BOM |
+| **Logistics & distribution** | “Where does Store 22 ultimately get its stock?” | Upstream path trace |
+| **Maintenance planning** | “Can we take this asset offline tonight? Who must be notified?” | Impact list + export |
+| **Risk & compliance** | “Show every change to this asset last quarter, and roll back one.” | Audit trail + restore |
+
+---
+
+## How it works
+
+<img src="docs/images/how-it-works.en.png" alt="How it works" width="100%"/>
+
+1. **Import.** Upload the existing spreadsheet. No reformatting needed.
+2. **Clean & validate.** Merged cells, subtotal rows and blank rows are handled automatically, and every column is checked against one schema definition.
+3. **Build the graph.** Repeated rows collapse into unique nodes and directed edges. Cycles are blocked before they are written.
+4. **Answer & act.** Trace, analyse impact, edit with full history, or export back to the original format.
+
+---
+
+## Key capabilities
+
+| | Capability | What you get |
+|---|---|---|
+| 🔍 | **Smart search** | Full-text search with multi-filter, results grouped the same way as the tree |
+| 🌳 | **Interactive dependency tree** | Lazy-loaded from the root, jump-to-node, leaf statistics per branch |
+| 💥 | **Impact analysis** | Everything downstream of a node, before you replace, disable or remove it |
+| 🔗 | **Shared-upstream detection** | Find hidden single points of failure between any two assets |
+| ✏️ | **Guided data maintenance** | Hierarchy-aware forms, live ID preview, replace / remove with impact preview |
+| 🕓 | **Audit trail & one-click restore** | Before/after values for every write; restore single changes or whole batches |
+| 📥 | **Background import** | Live progress bar, cancel anytime, downloadable issue list |
+| 📤 | **Round-trip export** | Rebuild the original spreadsheet from the graph and re-import it unchanged |
+| 📴 | **Offline snapshot** | A single self-contained HTML file for drills and sites without connectivity |
+| 🩺 | **Data-quality checks** | Cycles, orphans, multiple roots, hierarchy violations, capacity overruns |
+| 💬 | **Plain-language assistant** | Ask in natural language; strictly read-only; runs fully on-premises |
+| 🔐 | **Role-based access** | Viewer / editor / admin, with a full audit log of assistant queries |
+
+---
+
+## Why it's different
+
+- **Instant answers without heavy infrastructure.** The whole graph lives in process memory. Instances stay in sync through a tiny shared version number, so there's no per-request serialisation and no graph database to run.
+- **No message broker.** The database doubles as the job queue (`SELECT … FOR UPDATE SKIP LOCKED`), and the UI follows progress by HTMX polling.
+- **An assistant that cannot write, by construction.** It is read-only at three layers: a SELECT-only database account, an ORM router that raises on any write, and an API that rejects write intents.
+- **Works in closed networks.** The default assistant uses rule-based intent parsing and needs no LLM or outbound connection. An external chat platform can be plugged in when allowed.
+- **No lock-in.** A lossless round-trip back to the original spreadsheet format is a first-class feature, not an afterthought.
+- **Single source of truth.** ID composition, column schema and spec parsing are each implemented exactly once.
+
+---
+
+## Architecture
+
+<img src="docs/images/architecture.en.png" alt="System architecture" width="100%"/>
+
+Full design notes are in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. They cover the data model, graph caching, the import pipeline, cycle detection, audit/restore, the query assistant and access control.
+
+### Tech stack
+
+| Layer | Choice |
+|---|---|
+| Web framework | Django |
+| Database | MySQL 8 (recursive CTE) |
+| Front end | HTMX + Alpine.js, server-rendered, no build step |
+| Spreadsheets | pandas · openpyxl |
+| Background jobs | Database-backed queue + standalone worker |
+| Shared cache | Redis, or fall back to the database / in-process |
+| Chat channel (optional) | Bot Framework Web Chat · Direct Line |
+
+---
+
+## About this repository
+
+This repository publishes the **product features and system architecture design** only.
+It contains no source code and no real data. All names, IDs and figures are illustrative.
+
+## License
+
+[MIT](LICENSE)
