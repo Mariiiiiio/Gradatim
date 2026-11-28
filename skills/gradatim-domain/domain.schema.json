@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Mariiiiiio/gradatim/skills/gradatim-domain/domain.schema.json",
+  "title": "Gradatim domain config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "name", "title", "categories", "id", "sheet"],
+  "$defs": {
+    "slug": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 40},
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "zh-TW"],
+      "properties": {
+        "en": {"type": "string", "minLength": 1},
+        "zh-TW": {"type": "string", "minLength": 1}
+      }
+    },
+    "column": {"type": "string", "minLength": 1, "maxLength": 120}
+  },
+  "properties": {
+    "schema_version": {"const": 1},
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$", "maxLength": 40},
+    "title": {"$ref": "#/$defs/label"},
+    "categories": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "label", "level"],
+        "properties": {
+          "key": {"$ref": "#/$defs/slug"},
+          "label": {"$ref": "#/$defs/label"},
+          "level": {"type": "integer", "minimum": 1, "maximum": 50}
+        }
+      }
+    },
+    "id": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template"],
+      "properties": {
+        "template": {
+          "type": "string",
+          "pattern": "\\{code\\}",
+          "description": "Placeholders: {code}, {zone}, {category}. Must contain {code}."
+        }
+      }
+    },
+    "sheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zone_column", "path"],
+      "properties": {
+        "sheet_name": {"type": "string", "minLength": 1},
+        "zone_column": {"$ref": "#/$defs/column"},
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["column", "category"],
+            "properties": {
+              "column": {"$ref": "#/$defs/column"},
+              "category": {"$ref": "#/$defs/slug"}
+            }
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["column", "key", "category"],
+            "properties": {
+              "column": {"$ref": "#/$defs/column"},
+              "key": {"$ref": "#/$defs/slug"},
+              "category": {"$ref": "#/$defs/slug"}
+            }
+          }
+        },
+        "ignore_columns": {"type": "array", "items": {"$ref": "#/$defs/column"}}
+      }
+    },
+    "assistant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "synonyms": {
+          "type": "object",
+          "description": "Extra words that mean a category, e.g. {\"database\": [\"db\", \"資料庫\"]}",
+          "additionalProperties": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    }
+  }
+}

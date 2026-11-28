@@ -1,0 +1,63 @@
+{% extends "core/base.html" %}{% load gradatim %}
+{% block title %}{{ node.node_id }}{% endblock %}
+{% block content %}
+<h1>{{ node.node_id }} <span class="tag">{{ node.category|cat }}</span> <span class="tag">{{ node.status }}</span></h1>
+<p class="muted">code {{ node.code }} · zone {{ node.zone }}</p>
+<div class="grid">
+<section>
+  <h2>Attributes</h2>
+  <table>{% for k, v in node.attrs.items %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% empty %}<tr><td class="muted">none</td></tr>{% endfor %}</table>
+  {% if can_edit %}
+  <details><summary>Edit attributes</summary>
+    <form hx-post="{% url 'node_attrs' node.node_id %}"><textarea name="attrs" rows="5" style="width:100%">{{ attrs_json }}</textarea><button>Save</button></form>
+  </details>
+  <form class="inline" hx-post="{% url 'node_status' node.node_id %}">
+    <input type="hidden" name="status" value="{% if node.status == 'active' %}inactive{% else %}active{% endif %}">
+    <button>Mark {% if node.status == 'active' %}inactive{% else %}active{% endif %}</button>
+  </form>
+  {% endif %}
+</section>
+<section>
+  <h2>Parents ({{ parents|length }})</h2>
+  <ul>{% for p in parents %}<li><a href="{% url 'node_detail' p.node_id %}">{{ p.node_id }}</a> <span class="tag">{{ p.category|cat }}</span>
+    {% if can_edit %}<form class="inline" hx-post="{% url 'node_unlink' node.node_id %}" hx-confirm="Unlink {{ p.node_id }}?"><input type="hidden" name="parent" value="{{ p.node_id }}"><input type="hidden" name="child" value="{{ node.node_id }}"><button>unlink</button></form>{% endif %}
+  </li>{% empty %}<li class="muted">none, this is a root</li>{% endfor %}</ul>
+  <h2>Children ({{ children|length }})</h2>
+  <ul>{% for c in children %}<li><a href="{% url 'node_detail' c.node_id %}">{{ c.node_id }}</a> <span class="tag">{{ c.category|cat }}</span>
+    {% if can_edit %}<form class="inline" hx-post="{% url 'node_unlink' node.node_id %}" hx-confirm="Unlink {{ c.node_id }}?"><input type="hidden" name="parent" value="{{ node.node_id }}"><input type="hidden" name="child" value="{{ c.node_id }}"><button>unlink</button></form>{% endif %}
+  </li>{% empty %}<li class="muted">none</li>{% endfor %}</ul>
+  {% if can_edit %}
+  <form hx-post="{% url 'node_link' node.node_id %}">
+    <select name="direction"><option value="child">add child</option><option value="parent">add parent</option></select>
+    <input name="other" placeholder="node ID" required><button>Link</button>
+  </form>
+  {% endif %}
+</section>
+</div>
+<section class="up">
+  <h2>Upstream paths ({{ paths.total }})</h2>
+  {% if paths.truncated %}<p class="notice">Showing {{ paths.paths|length }} of {{ paths.total }} paths. Shared segments are folded.</p>{% endif %}
+  {% include "core/_upstream.html" with items=folded %}
+</section>
+<section>
+  <h2>Downstream impact ({{ downstream_total }})</h2>
+  {% if downstream_truncated %}<p class="notice">Showing {{ downstream|length }} of {{ downstream_total }} downstream nodes.</p>{% endif %}
+  <ul>{% for d in downstream %}<li><a href="{% url 'node_detail' d.node_id %}">{{ d.node_id }}</a> <span class="tag">{{ d.category|cat }}</span></li>{% empty %}<li class="muted">nothing depends on this node</li>{% endfor %}</ul>
+</section>
+{% if can_edit %}
+<div class="grid">
+<section>
+  <h2>Replace</h2>
+  <form hx-get="{% url 'replace_preview' node.node_id %}" hx-target="#replace-impact">
+    <input name="new_id" placeholder="replacement node ID" required><button>Preview impact</button>
+  </form>
+  <div id="replace-impact"></div>
+</section>
+<section>
+  <h2>Remove</h2>
+  <button hx-get="{% url 'remove_preview' node.node_id %}" hx-target="#remove-impact">Preview impact</button>
+  <div id="remove-impact"></div>
+</section>
+</div>
+{% endif %}
+{% endblock %}

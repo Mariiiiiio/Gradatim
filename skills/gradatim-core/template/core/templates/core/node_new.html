@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}{% load gradatim %}
+{% block title %}New node{% endblock %}
+{% block content %}
+<h1>New node</h1>
+<section>
+<form hx-post="{% url 'node_new' %}">
+  <p><label>Category<br><select name="category">{% for c in categories %}<option value="{{ c.key }}">{{ c.key|cat }} (level {{ c.level }})</option>{% endfor %}</select></label></p>
+  <p><label>Code<br><input name="code" required></label></p>
+  <p><label>Zone<br><input name="zone" required></label></p>
+  <p><label>Attributes (JSON)<br><textarea name="attrs" rows="4" cols="50">{}</textarea></label></p>
+  <button>Create</button>
+</form>
+<p class="muted">The node ID is built from the domain's ID rule.</p>
+</section>
+{% endblock %}

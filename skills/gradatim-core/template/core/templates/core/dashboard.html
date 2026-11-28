@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}{% load gradatim %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="grid">
+<section>
+  <h2>Graph</h2>
+  <table>
+    <tr><th>Nodes</th><td>{{ node_count }}</td></tr>
+    <tr><th>Edges</th><td>{{ edge_count }}</td></tr>
+    <tr><th>Roots</th><td>{{ root_count }}</td></tr>
+    {% for key, n in categories %}<tr><td>{{ key|cat }}</td><td>{{ n }}</td></tr>{% endfor %}
+  </table>
+</section>
+<section>
+  <h2>Integrity {% if report.ok %}<span class="ok">ok</span>{% else %}<span class="bad">{{ report.problem_count }} problems</span>{% endif %}</h2>
+  <table>
+    <tr><th>Cycles</th><td>{{ report.cycles|length }}</td></tr>
+    <tr><th>Orphans</th><td>{{ report.orphans|length }}</td></tr>
+    <tr><th>Hierarchy violations</th><td>{{ report.hierarchy_violations|length }}</td></tr>
+    <tr><th>Unknown categories</th><td>{{ report.unknown_categories|length }}</td></tr>
+  </table>
+  <p class="muted">Roots per zone: {% for z, n in report.roots_per_zone.items %}{{ z }} {{ n }}{% if not forloop.last %}, {% endif %}{% empty %}none{% endfor %}</p>
+</section>
+</div>
+{% endblock %}

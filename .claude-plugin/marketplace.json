@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "gradatim",
+  "description": "Gradatim: dependencies, revealed step by step.",
+  "owner": {"name": "Mariiiiiio"},
+  "plugins": [
+    {
+      "name": "gradatim",
+      "source": "./",
+      "description": "Skills that generate and deploy a Gradatim dependency-graph platform from a domain.yaml.",
+      "category": "development",
+      "homepage": "https://github.com/Mariiiiiio/gradatim"
+    }
+  ]
+}

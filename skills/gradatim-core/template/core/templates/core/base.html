@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ domain_title }}{% endblock %} · Gradatim</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{% static 'core/app.css' %}">
+<script src="{% static 'core/htmx.min.js' %}" defer></script>
+<script src="{% static 'core/alpine.min.js' %}" defer></script>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+{% if user.is_authenticated %}
+<header>
+  <strong>{{ domain_title }}</strong>
+  <nav>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'search' %}">Search</a>
+    <a href="{% url 'tree' %}">Tree</a>
+    {% if can_edit %}<a href="{% url 'node_new' %}">New node</a><a href="{% url 'changes' %}">Change log</a>{% endif %}
+    {% if is_admin %}<a href="/admin/">Users</a>{% endif %}
+  </nav>
+  <span class="muted">{{ user.get_username }} · {{ role }}</span>
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
+</header>
+{% endif %}
+<main>
+{% for m in messages %}<div class="notice {% if m.level_tag == 'success' %}ok{% endif %}">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<div class="toasts" x-data="{items: []}"
+     @toast.window="items.push($event.detail); setTimeout(() => items.shift(), 5000)">
+  <template x-for="(t, i) in items" :key="i"><div class="toast" :class="t.level" x-text="t.message"></div></template>
+</div>
+</body>
+</html>

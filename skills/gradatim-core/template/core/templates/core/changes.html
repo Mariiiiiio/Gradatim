@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% block title %}Change log{% endblock %}
+{% block content %}
+<h1>Change log</h1>
+<p class="muted">Showing the latest {{ shown }} of {{ total }} changes, grouped by operation.</p>
+{% for key, rows in groups %}
+<section>
+  <h2>{{ rows.0.at|date:"Y-m-d H:i:s" }} · {{ rows.0.actor }} · <span class="tag">{{ key|slice:":8" }}</span> · {{ rows|length }} change{{ rows|length|pluralize }}</h2>
+  <table>{% for r in rows %}<tr><td>{{ r.action }}</td><td>{{ r.entity }}</td><td>{{ r.entity_id }}</td></tr>{% endfor %}</table>
+  {% if rows.0.entity != "batch" %}
+  <form hx-post="{% url 'changes_restore' key %}" hx-confirm="Undo this whole operation?"><button>Restore</button></form>
+  {% endif %}
+</section>
+{% empty %}<p class="muted">No changes yet.</p>{% endfor %}
+{% endblock %}

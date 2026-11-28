@@ -1,0 +1,14 @@
+{% load gradatim %}
+<ul>
+{% for g in groups %}
+  <li x-data="{open: false, loaded: false}">
+    <button type="button" @click="open = !open; if (!loaded) { loaded = true; htmx.trigger($refs.kids, 'load-kids') }" x-text="open ? '-' : '+'"></button>
+    <span class="tag">{{ g.category|cat }}</span>
+    {% if g.node_ids|length == 1 %}<a href="{% url 'node_detail' g.node_ids.0 %}">{{ g.node_ids.0 }}</a>
+    {% else %}{{ g.code }} <span class="muted">({{ g.node_ids|length }}: {% for n in g.node_ids %}<a href="{% url 'node_detail' n %}">{{ n }}</a>{% if not forloop.last %}, {% endif %}{% endfor %})</span>{% endif %}
+    <div x-show="open" x-ref="kids" hx-get="{% url 'tree_children' %}?{% for n in g.node_ids %}id={{ n|urlencode }}{% if not forloop.last %}&amp;{% endif %}{% endfor %}" hx-trigger="load-kids" hx-swap="innerHTML"></div>
+  </li>
+{% empty %}
+  <li class="muted">nothing below</li>
+{% endfor %}
+</ul>

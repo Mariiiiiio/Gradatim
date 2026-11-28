@@ -1,0 +1,1 @@
+<ul>{% for item in items %}<li><a href="{% url 'node_detail' item.id %}">{{ item.id }}</a>{% if item.up %}{% include "core/_upstream.html" with items=item.up %}{% endif %}</li>{% endfor %}</ul>

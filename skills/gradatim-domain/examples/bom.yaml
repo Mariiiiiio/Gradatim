@@ -1,0 +1,26 @@
+schema_version: 1
+name: bom
+title: {en: Manufacturing BOM & Supply, zh-TW: 製造 BOM 與供應鏈}
+categories:
+  - {key: supplier,  label: {en: Supplier,  zh-TW: 供應商}, level: 1}
+  - {key: material,  label: {en: Material,  zh-TW: 原料},   level: 2}
+  - {key: component, label: {en: Component, zh-TW: 零件},   level: 3}
+  - {key: assembly,  label: {en: Assembly,  zh-TW: 組件},   level: 4}
+  - {key: product,   label: {en: Product,   zh-TW: 產品},   level: 5}
+id:
+  template: "{category}.{code}.{zone}"
+sheet:
+  zone_column: Plant
+  path:
+    - {column: Supplier,  category: supplier}
+    - {column: Material,  category: material}
+    - {column: Component, category: component}
+    - {column: Assembly,  category: assembly}
+    - {column: Product,   category: product}
+  attributes:
+    - {column: Lead Time (days), key: lead_time, category: material}
+    - {column: SKU,              key: sku,       category: product}
+assistant:
+  synonyms:
+    supplier: [vendor, 廠商, 供應商]
+    product: [sku, 成品, 產品]
