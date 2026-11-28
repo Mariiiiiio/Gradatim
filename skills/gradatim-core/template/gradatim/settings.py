@@ -1,4 +1,6 @@
 import os
+from importlib import import_module
+from importlib.util import find_spec
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
@@ -28,6 +30,8 @@ CSRF_TRUSTED_ORIGINS = [o.strip() for o in env("CSRF_TRUSTED_ORIGINS", "").split
 
 GRADATIM_DOMAIN = env("GRADATIM_DOMAIN", str(BASE_DIR / "domain.yaml"))
 GRADATIM_MODULES = MODULES
+# Exact paths whose views authenticate the caller themselves (e.g. by API key); the login middleware lets them through.
+GRADATIM_SELF_AUTHENTICATED_PATHS = ()
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -136,3 +140,7 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": env("LOG_LEVEL", "INFO")},
 }
+
+for _module in MODULES:
+    if _module != "core" and find_spec(f"{_module}.conf"):
+        import_module(f"{_module}.conf").configure(globals())

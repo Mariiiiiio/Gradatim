@@ -32,5 +32,6 @@
      @toast.window="items.push($event.detail); setTimeout(() => items.shift(), 5000)">
   <template x-for="(t, i) in items" :key="i"><div class="toast" :class="t.level" x-text="t.message"></div></template>
 </div>
+{% if user.is_authenticated %}{% for t in module_layouts %}{% include t %}{% endfor %}{% endif %}
 </body>
 </html>
