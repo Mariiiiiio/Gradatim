@@ -139,25 +139,32 @@ def main(argv=None) -> int:
     ap.add_argument("--db", required=True, choices=["mysql", "postgresql"])
     ap.add_argument("--modules", default="core")
     ap.add_argument("--assistant-external", action="store_true",
-                    help="assistant may call an external LLM API (default: closed network)")
+                    help="add the external chat track: a Direct Line token endpoint for an outside bot (default: closed network)")
     ap.add_argument("--deploy", choices=["docker", "local"], default="docker")
     ap.add_argument("--force", action="store_true",
                     help="replace the contents of a non-empty --out (keeps .git and .env)")
     a = ap.parse_args(argv)
     try:
         modules = parse_modules(a.modules)
+        if a.assistant_external and "assistant" not in modules:
+            raise GenerateError("--assistant-external needs the assistant module (--modules ...,assistant)")
         notes = generate(a.domain, a.out.resolve(), a.db, modules, a.assistant_external, a.deploy, a.force)
     except GenerateError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     for n in notes:
         print(n)
+    assistant_steps = ""
+    if "assistant" in modules:
+        assistant_steps = """
+  export ASSISTANT_DB_USER=gradatim_ro ASSISTANT_DB_PASSWORD=...   # SELECT-only account the assistant reads through
+  python manage.py setup_readonly_role                             # after migrate; rerun after new tables"""
     print(f"""
 next steps:
   cd {a.out}
   python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
   export DB_ENGINE={a.db} DB_NAME=gradatim DB_USER=... DB_PASSWORD=... DB_HOST=... SECRET_KEY=...
-  python manage.py migrate && python manage.py createcachetable
+  python manage.py migrate && python manage.py createcachetable{assistant_steps}
   python manage.py createsuperuser
   python manage.py test verify      # oracle and guardrail tests, on the real database
   python manage.py seed_demo        # optional synthetic data

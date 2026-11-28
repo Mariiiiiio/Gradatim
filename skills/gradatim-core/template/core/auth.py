@@ -42,7 +42,8 @@ class LoginRequiredMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        if request.user.is_authenticated or request.path.startswith(PUBLIC_PREFIXES):
+        if (request.user.is_authenticated or request.path.startswith(PUBLIC_PREFIXES)
+                or request.path in settings.GRADATIM_SELF_AUTHENTICATED_PATHS):
             return self.get_response(request)
         if is_api(request):
             return JsonResponse({"error": "authentication required"}, status=401)
