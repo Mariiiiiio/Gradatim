@@ -1,0 +1,117 @@
+name: skills
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  generated:
+    name: ${{ matrix.domain }} on ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: [it-infra, bom, logistics]
+        db: [mysql, postgresql]
+        include:
+          - db: mysql
+            image: mysql:8.0
+            port: 3306
+            user: root
+            health: mysqladmin ping -h 127.0.0.1 -uroot -pci-only --silent
+          - db: postgresql
+            image: postgres:16
+            port: 5432
+            user: postgres
+            health: pg_isready -h 127.0.0.1 -U postgres
+    services:
+      db:
+        image: ${{ matrix.image }}
+        # Each image reads only its own variables.
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only
+          MYSQL_DATABASE: gradatim
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: gradatim
+        ports:
+          - ${{ matrix.port }}:${{ matrix.port }}
+        options: >-
+          --health-cmd "${{ matrix.health }}"
+          --health-interval 5s --health-timeout 5s --health-retries 30
+    env:
+      DB_ENGINE: ${{ matrix.db }}
+      DB_HOST: 127.0.0.1
+      DB_PORT: ${{ matrix.port }}
+      DB_NAME: gradatim
+      DB_USER: ${{ matrix.user }}
+      DB_PASSWORD: ci-only
+      SECRET_KEY: ci-only-not-a-secret
+      ASSISTANT_DB_USER: gradatim_ro
+      ASSISTANT_DB_PASSWORD: ci-only-ro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate with every module
+        run: |
+          pip install PyYAML==6.0.4 jsonschema==4.26.0
+          python skills/gradatim-build/scripts/generate.py \
+            --domain "skills/gradatim-domain/examples/${{ matrix.domain }}.yaml" \
+            --out "$RUNNER_TEMP/project" --db "${{ matrix.db }}" --modules core,ingest,assistant
+      - name: Every setting the project reads is in .env.example
+        run: python skills/gradatim-deploy/scripts/check_env.py "$RUNNER_TEMP/project"
+      - name: Install
+        working-directory: ${{ runner.temp }}/project
+        run: pip install -r requirements.txt
+      - name: Check, migrate, read-only role
+        working-directory: ${{ runner.temp }}/project
+        run: |
+          python manage.py check
+          python manage.py migrate --noinput
+          python manage.py createcachetable
+          python manage.py setup_readonly_role
+      - name: Test on the real database
+        working-directory: ${{ runner.temp }}/project
+        run: python manage.py test verify --noinput
+
+  compose:
+    name: docker compose smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate a Compose project
+        run: |
+          pip install PyYAML==6.0.4 jsonschema==4.26.0
+          python skills/gradatim-build/scripts/generate.py \
+            --domain skills/gradatim-domain/examples/it-infra.yaml \
+            --out "$RUNNER_TEMP/compose" --db postgresql --modules core,ingest,assistant --deploy docker
+          cp "$RUNNER_TEMP/compose/.env.example" "$RUNNER_TEMP/compose/.env"
+      - name: Start the stack
+        working-directory: ${{ runner.temp }}/compose
+        run: docker compose -p gradatim-ci up -d --build
+      - name: Wait for /login/ to return 200
+        working-directory: ${{ runner.temp }}/compose
+        run: |
+          for _ in $(seq 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/login/ || true)
+            if [ "$code" = 200 ]; then
+              echo "/login/ returned 200"
+              docker compose -p gradatim-ci ps
+              exit 0
+            fi
+            sleep 3
+          done
+          docker compose -p gradatim-ci ps -a
+          docker compose -p gradatim-ci logs
+          exit 1
+      - name: Tear down
+        if: always()
+        working-directory: ${{ runner.temp }}/compose
+        run: docker compose -p gradatim-ci down -v

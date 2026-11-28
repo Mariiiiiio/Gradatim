@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+@@{ci_service}    env:
+      DB_ENGINE: @@{db}
+      DB_HOST: 127.0.0.1
+      DB_PORT: "@@{db_port}"
+      DB_NAME: gradatim
+      DB_USER: @@{ci_user}
+      DB_PASSWORD: ci-only
+      SECRET_KEY: ci-only-not-a-secret
+@@{ci_env}    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python manage.py check
+      - run: python manage.py migrate --noinput
+      - run: python manage.py createcachetable
+@@{ci_steps}      - run: python manage.py test verify --noinput
