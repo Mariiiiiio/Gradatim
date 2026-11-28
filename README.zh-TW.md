@@ -8,7 +8,7 @@
 ### 在問題發生之前，就知道什麼依賴著什麼。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4F46E5.svg)](LICENSE)
-![Type](https://img.shields.io/badge/type-architecture%20reference-0D9488.svg)
+![Type](https://img.shields.io/badge/Claude%20Code-skills%20plugin-0D9488.svg)
 ![Stack](https://img.shields.io/badge/stack-Django%20·%20MySQL%20·%20HTMX-0F172A.svg)
 
 [English](README.md) · **繁體中文**
@@ -118,9 +118,36 @@
 
 ---
 
+## 用 Claude Code skills 建一套自己的
+
+Gradatim 以一組 [Claude Code](https://claude.com/claude-code) skills 發佈。描述你的領域，
+就能產生一套可運作的平台：Django、MySQL 或 PostgreSQL、Docker Compose 或本機執行。
+
+```text
+/plugin marketplace add Mariiiiiio/gradatim
+/plugin install gradatim@gradatim
+```
+
+接著直接用口語描述，例如：
+
+> *「幫我建一個倉儲網路的依賴平台。轉運中心供貨給物流中心，物流中心再供貨給門市。我的 Excel 欄位是：……」*
+
+| Skill | 功能 |
+|---|---|
+| `gradatim-domain` | 撰寫並驗證 `domain.yaml`：類別、層級、ID 規則與試算表欄位 |
+| `gradatim-build` | 依 `domain.yaml` 與選擇的模組產生專案 |
+| `gradatim-core` | 節點、關係、記憶體圖形、ID 規則、環路檢查、稽核與還原、角色權限、網頁介面 |
+| `gradatim-ingest` | 試算表清理、透過資料庫任務佇列匯入、可往返的逆向匯出 |
+| `gradatim-assistant` | 中英雙語規則式查詢助理；寫入由資料庫本身拒絕 |
+| `gradatim-deploy` | Docker Compose 或本機執行、環境變數範本、CI、上線檢查清單 |
+| `gradatim-verify` | 合成資料與 networkx 標準答案，每個產生的專案都以此驗證 |
+
+每個產生的專案都附有自己的測試：上游、下游與共用上游的答案必須與 networkx 完全一致；
+匯入、匯出再匯入要得到相同的圖；並確認查詢助理的資料庫帳號無法寫入。
+
 ## 關於本 repo
 
-本 repo 僅公開**產品功能與系統架構設計**，不含原始碼與任何真實資料。
+設計文件與 skills 都是依照本架構從零獨立實作，不含任何專有程式碼或真實資料。
 文中所有名稱、編號與數字皆為示意。
 
 ## 授權
