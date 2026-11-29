@@ -2,7 +2,6 @@
 <h1> Gradatim </h1>
 <img src="docs/images/hero.en.png" alt="Gradatim" width="100%"/>
 
-
 ### Know what depends on what — before something breaks.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4F46E5.svg)](LICENSE)
@@ -11,8 +10,6 @@
 
 **English** · [繁體中文](README.zh-TW.md)
 </div>
-
----
 
 ## The problem
 
@@ -41,8 +38,6 @@ means *“dependencies, revealed step by step.”* That mirrors how the platform
 one level at a time, and any chain can be traced one hop at a time.
 Its initials, **D · G · P**, come from the original working title, *Dependency Graph Platform*.
 
----
-
 ## Built for any dependency-heavy domain
 
 <img src="docs/images/use-cases.en.png" alt="Use cases" width="100%"/>
@@ -55,8 +50,6 @@ Its initials, **D · G · P**, come from the original working title, *Dependency
 | **Maintenance planning** | “Can we take this asset offline tonight? Who must be notified?” | Impact list + export |
 | **Risk & compliance** | “Show every change to this asset last quarter, and roll back one.” | Audit trail + restore |
 
----
-
 ## How it works
 
 <img src="docs/images/how-it-works.en.png" alt="How it works" width="100%"/>
@@ -65,8 +58,6 @@ Its initials, **D · G · P**, come from the original working title, *Dependency
 2. **Clean & validate.** Merged cells, subtotal rows and blank rows are handled automatically, and every column is checked against one schema definition.
 3. **Build the graph.** Repeated rows collapse into unique nodes and directed edges. Cycles are blocked before they are written.
 4. **Answer & act.** Trace, analyse impact, edit with full history, or export back to the original format.
-
----
 
 ## Key capabilities
 
@@ -85,8 +76,6 @@ Its initials, **D · G · P**, come from the original working title, *Dependency
 | 💬 | **Plain-language assistant** | Ask in natural language; strictly read-only; runs fully on-premises |
 | 🔐 | **Role-based access** | Viewer / editor / admin, with a full audit log of assistant queries |
 
----
-
 ## Why it's different
 
 - **Instant answers without heavy infrastructure.** The whole graph lives in process memory. Instances stay in sync through a tiny shared version number, so there's no per-request serialisation and no graph database to run.
@@ -95,8 +84,6 @@ Its initials, **D · G · P**, come from the original working title, *Dependency
 - **Works in closed networks.** The default assistant uses rule-based intent parsing and needs no LLM or outbound connection. An external chat platform can be plugged in when allowed.
 - **No lock-in.** A lossless round-trip back to the original spreadsheet format is a first-class feature, not an afterthought.
 - **Single source of truth.** ID composition, column schema and spec parsing are each implemented exactly once.
-
----
 
 ## Architecture
 
@@ -115,8 +102,6 @@ Full design notes are in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. They 
 | Background jobs | Database-backed queue + standalone worker |
 | Shared cache | Redis, or fall back to the database / in-process |
 | Chat channel (optional) | Bot Framework Web Chat · Direct Line |
-
----
 
 ## Build your own with Claude Code skills
 
