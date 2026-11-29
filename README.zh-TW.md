@@ -116,14 +116,14 @@ cp -R Gradatim/skills/gradatim-* <skills 目錄>/
 
 <table>
 <tr>
-  <td align="center" width="33%"><a href="docs/images/gallery/dashboard.png"><img src="docs/images/gallery/dashboard.png" alt="儀表板"></a><br><b>儀表板</b><br><sub>各類別的節點數量與即時完整性檢查</sub></td>
-  <td align="center" width="33%"><a href="docs/images/gallery/tree.png"><img src="docs/images/gallery/tree.png" alt="依賴樹"></a><br><b>依賴樹</b><br><sub>從根節點一層層展開</sub></td>
-  <td align="center" width="33%"><a href="docs/images/gallery/upstream.png"><img src="docs/images/gallery/upstream.png" alt="上游路徑"></a><br><b>上游路徑</b><br><sub>一塊苗床回溯到蓄水池的每一條路徑</sub></td>
+  <td align="center" valign="top" width="33%"><a href="docs/images/gallery/dashboard.png"><img src="docs/images/gallery/dashboard.png" alt="儀表板"></a><br><b>儀表板</b><br><sub>各類別的節點數量與即時完整性檢查</sub></td>
+  <td align="center" valign="top" width="33%"><a href="docs/images/gallery/tree.png"><img src="docs/images/gallery/tree.png" alt="依賴樹"></a><br><b>依賴樹</b><br><sub>從根節點一層層展開</sub></td>
+  <td align="center" valign="top" width="33%"><a href="docs/images/gallery/upstream.png"><img src="docs/images/gallery/upstream.png" alt="上游路徑"></a><br><b>上游路徑</b><br><sub>一塊苗床回溯到蓄水池的每一條路徑</sub></td>
 </tr>
 <tr>
-  <td align="center"><a href="docs/images/gallery/impact.png"><img src="docs/images/gallery/impact.png" alt="下游影響"></a><br><b>下游影響</b><br><sub>抽水站停機時受影響的所有設備</sub></td>
-  <td align="center"><a href="docs/images/gallery/changes.png"><img src="docs/images/gallery/changes.png" alt="變更紀錄"></a><br><b>變更紀錄</b><br><sub>每次編修依操作分組，皆可還原</sub></td>
-  <td align="center"><a href="docs/images/gallery/assistant.zh.png"><img src="docs/images/gallery/assistant.zh.png" alt="查詢助理"></a><br><b>查詢助理</b><br><sub>用口語提問，嚴格唯讀</sub></td>
+  <td align="center" valign="top"><a href="docs/images/gallery/impact.png"><img src="docs/images/gallery/impact.png" alt="下游影響"></a><br><b>下游影響</b><br><sub>抽水站停機時受影響的所有設備</sub></td>
+  <td align="center" valign="top"><a href="docs/images/gallery/changes.png"><img src="docs/images/gallery/changes.png" alt="變更紀錄"></a><br><b>變更紀錄</b><br><sub>每次編修依操作分組，皆可還原</sub></td>
+  <td align="center" valign="top"><a href="docs/images/gallery/assistant.zh.png"><img src="docs/images/gallery/assistant.zh.png" alt="查詢助理"></a><br><b>查詢助理</b><br><sub>用口語提問，嚴格唯讀</sub></td>
 </tr>
 </table>
 

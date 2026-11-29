@@ -116,14 +116,14 @@ Real screens from a platform generated for an irrigation network (reservoirs, pu
 
 <table>
 <tr>
-  <td align="center" width="33%"><a href="docs/images/gallery/dashboard.png"><img src="docs/images/gallery/dashboard.png" alt="Dashboard"></a><br><b>Dashboard</b><br><sub>Graph size per category and live integrity checks</sub></td>
-  <td align="center" width="33%"><a href="docs/images/gallery/tree.png"><img src="docs/images/gallery/tree.png" alt="Dependency tree"></a><br><b>Dependency tree</b><br><sub>Opens one level at a time from the roots</sub></td>
-  <td align="center" width="33%"><a href="docs/images/gallery/upstream.png"><img src="docs/images/gallery/upstream.png" alt="Upstream paths"></a><br><b>Upstream paths</b><br><sub>Every path from a seedbed back to its reservoirs</sub></td>
+  <td align="center" valign="top" width="33%"><a href="docs/images/gallery/dashboard.png"><img src="docs/images/gallery/dashboard.png" alt="Dashboard"></a><br><b>Dashboard</b><br><sub>Graph size per category and live integrity checks</sub></td>
+  <td align="center" valign="top" width="33%"><a href="docs/images/gallery/tree.png"><img src="docs/images/gallery/tree.png" alt="Dependency tree"></a><br><b>Dependency tree</b><br><sub>Opens one level at a time from the roots</sub></td>
+  <td align="center" valign="top" width="33%"><a href="docs/images/gallery/upstream.png"><img src="docs/images/gallery/upstream.png" alt="Upstream paths"></a><br><b>Upstream paths</b><br><sub>Every path from a seedbed back to its reservoirs</sub></td>
 </tr>
 <tr>
-  <td align="center"><a href="docs/images/gallery/impact.png"><img src="docs/images/gallery/impact.png" alt="Downstream impact"></a><br><b>Downstream impact</b><br><sub>Everything affected if a pump station goes down</sub></td>
-  <td align="center"><a href="docs/images/gallery/changes.png"><img src="docs/images/gallery/changes.png" alt="Change log"></a><br><b>Change log</b><br><sub>Every edit grouped by operation, each with Restore</sub></td>
-  <td align="center"><a href="docs/images/gallery/assistant.en.png"><img src="docs/images/gallery/assistant.en.png" alt="Query assistant"></a><br><b>Query assistant</b><br><sub>Plain-language questions, strictly read-only</sub></td>
+  <td align="center" valign="top"><a href="docs/images/gallery/impact.png"><img src="docs/images/gallery/impact.png" alt="Downstream impact"></a><br><b>Downstream impact</b><br><sub>Everything affected if a pump station goes down</sub></td>
+  <td align="center" valign="top"><a href="docs/images/gallery/changes.png"><img src="docs/images/gallery/changes.png" alt="Change log"></a><br><b>Change log</b><br><sub>Every edit grouped by operation, each with Restore</sub></td>
+  <td align="center" valign="top"><a href="docs/images/gallery/assistant.en.png"><img src="docs/images/gallery/assistant.en.png" alt="Query assistant"></a><br><b>Query assistant</b><br><sub>Plain-language questions, strictly read-only</sub></td>
 </tr>
 </table>
 
