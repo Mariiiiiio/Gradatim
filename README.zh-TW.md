@@ -1,30 +1,30 @@
 <div align="center">
 
-<h1 align="center"> Gradatim </h1>
+[English](README.md) · **繁體中文**
+
+<h1>Gradatim</h1>
 
 <img src="docs/images/hero.zh.png" alt="Gradatim" width="100%"/>
 
 ### 在問題發生之前，就知道什麼依賴著什麼。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4F46E5.svg)](LICENSE)
-![Type](https://img.shields.io/badge/Claude%20Code-skills%20plugin-0D9488.svg)
-![Stack](https://img.shields.io/badge/stack-Django%20·%20MySQL%20·%20HTMX-0F172A.svg)
+![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20Code%20·%20Codex%20·%20Cursor-0D9488.svg)
+![Stack](https://img.shields.io/badge/stack-Django%20·%20MySQL%20·%20PostgreSQL%20·%20HTMX-0F172A.svg)
 
-[English](README.md) · **繁體中文**
+[快速開始](#快速開始) · [內容一覽](#內容一覽) · [為什麼需要 Gradatim](#為什麼需要-gradatim) · [應用場景](#應用場景) · [運作方式](#運作方式) · [核心能力](#核心能力) · [系統架構](#系統架構)
+
 </div>
-
-## 用 Claude Code skills 建一套自己的
 
 <img src="docs/images/demo.gif" alt="在 Claude Code 輸入需求，產生、測試並部署 Gradatim 平台，再畫出架構圖" width="100%"/>
 
-<sub>高畫質影片：[docs/media/gradatim-intro.mp4](docs/media/gradatim-intro.mp4)</sub>
+<p align="center"><sub>高畫質影片：<a href="docs/media/gradatim-intro.mp4">docs/media/gradatim-intro.mp4</a></sub></p>
 
-Gradatim 以一組 [Agent Skills](https://skills.sh) 發佈。描述你的領域，
-就能產生一套可運作的平台：Django、MySQL 或 PostgreSQL、Docker Compose 或本機執行。
+## 快速開始
 
-### 安裝
+Gradatim 以一組 [Agent Skills](https://skills.sh) 發佈。描述你的領域，就能產生一套可運作的平台。
 
-支援所有可讀取 Agent Skills 的 AI 工具，包括 Claude Code、Codex、Cursor、Gemini CLI 與 GitHub Copilot：
+**1. 安裝**：支援所有可讀取 Agent Skills 的 AI 工具（Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot 等）：
 
 ```bash
 npx skills add Mariiiiiio/Gradatim --skill '*'
@@ -81,13 +81,15 @@ cp -R Gradatim/skills/gradatim-* <skills 目錄>/
 
 </details>
 
-**需求**：Python 3.10 以上，產生器需要 `pip install pyyaml jsonschema`。執行產生出的平台需要 Docker，或你自己的 MySQL 8 / PostgreSQL 16。
-
-### 使用
-
-直接用口語描述，例如：
+**2. 用口語描述你的領域**：
 
 > *「幫我建一個倉儲網路的依賴平台。轉運中心供貨給物流中心，物流中心再供貨給門市。我的 Excel 欄位是：……」*
+
+**3. 取得經過驗證的平台**：skills 會寫好你的 `domain.yaml`、產生 Django 專案、在你的資料庫上以 networkx 標準答案驗證，再用 Docker Compose 或在你自己的電腦上部署。
+
+**需求**：Python 3.10 以上、產生器需要 `pip install pyyaml jsonschema`，執行平台需要 Docker 或你自己的 MySQL 8 / PostgreSQL 16。
+
+## 內容一覽
 
 | Skill | 功能 |
 |---|---|
@@ -99,35 +101,27 @@ cp -R Gradatim/skills/gradatim-* <skills 目錄>/
 | `gradatim-deploy` | Docker Compose 或本機執行、環境變數範本、CI、上線檢查清單 |
 | `gradatim-verify` | 合成資料與 networkx 標準答案，每個產生的專案都以此驗證 |
 
-每個產生的專案都附有自己的測試：上游、下游與共用上游的答案必須與 networkx 完全一致；
-匯入、匯出再匯入要得到相同的圖；並確認查詢助理的資料庫帳號無法寫入。
+每個產生的專案都附有自己的測試：上游、下游與共用上游的答案必須與 networkx 完全一致；匯入、匯出再匯入要得到相同的圖；並確認查詢助理的資料庫帳號無法寫入。
 
-## 痛點
+## 為什麼需要 Gradatim
 
-在多數組織裡，最關鍵的依賴關係知識都存在**一份巨大的試算表**中：
-每一列描述一條從根資產到末端的完整路徑，同一個上游資產被複製了上千次。
-人看得懂，但沒有人能快速回答：
+在多數組織裡，最關鍵的依賴關係知識都存在**一份巨大的試算表**中：每一列描述一條從根資產到末端的完整路徑，同一個上游資產被複製了上千次。人看得懂，但沒有人能快速回答：
 
 - **這個資產的上游是誰？**（上游追溯）
 - **它一旦故障，會連帶影響哪些下游？**（影響範圍）
 - **這兩個資產是否共用同一個單點故障？**
 - **誰改了這筆資料？能不能還原？**
 
-靠人工篩選、交叉比對來回答，費時，而且永遠擔心漏掉了什麼。
+**Gradatim** 把那份試算表變成一張**即時、可查詢的依賴關係圖**。維運、工程、規劃團隊能立即得到答案，安全地修改資料並留下完整稽核，也能用口語提問。原始試算表格式可完整還原，資料永遠不會被系統綁住。
 
-## 解決方案
+<details>
+<summary><b>名稱由來</b></summary>
 
-**Gradatim** 把那份試算表變成一張**即時、可查詢的依賴關係圖**。
-維運、工程、規劃團隊能立即得到答案，安全地修改資料並留下完整稽核，
-也能用口語提問。原始試算表格式可完整還原，資料永遠不會被系統綁住。
+*Gradatim* 是拉丁文的 **「一步一步地」**。全名 ***Dependentia Gradatim Patefacta*** 的意思是 **「依賴關係，逐層揭示」**，正是平台的運作方式：依賴樹一層層展開，任何一條依賴鏈都能一節一節追溯。三個字的首字母 **D · G · P**，來自最初的工作名稱 *Dependency Graph Platform*。
 
-### 名稱由來
+</details>
 
-*Gradatim* 是拉丁文的 **「一步一步地」**。全名 ***Dependentia Gradatim Patefacta*** 的意思是
-**「依賴關係，逐層揭示」**，正是平台的運作方式：依賴樹一層層展開，任何一條依賴鏈都能一節一節追溯。
-三個字的首字母 **D · G · P**，來自最初的工作名稱 *Dependency Graph Platform*。
-
-## 適用所有「依賴關係密集」的產業
+## 應用場景
 
 <img src="docs/images/use-cases.zh.png" alt="應用場景" width="100%"/>
 
@@ -165,7 +159,7 @@ cp -R Gradatim/skills/gradatim-* <skills 目錄>/
 | 💬 | **口語查詢助理** | 用自然語言提問；嚴格唯讀；可完全在內部網路運作 |
 | 🔐 | **角色權限控管** | viewer / editor / admin，查詢助理的每次查詢都有稽核紀錄 |
 
-## 差異化設計
+### 設計亮點
 
 - **不需要重型基礎設施也能秒回**：整張圖常駐在行程記憶體，各實例只同步一個極小的版本號。每次請求零序列化，也不需要另外維護圖資料庫
 - **不需要訊息佇列中介**：資料庫兼任任務佇列（`SELECT … FOR UPDATE SKIP LOCKED`），介面用 HTMX 輪詢顯示進度
@@ -180,23 +174,23 @@ cp -R Gradatim/skills/gradatim-* <skills 目錄>/
 
 完整設計說明見 **[docs/ARCHITECTURE.zh-TW.md](docs/ARCHITECTURE.zh-TW.md)**，涵蓋資料模型、圖形快取、匯入管線、環路偵測、稽核與還原、查詢助理與權限控管。
 
-### 技術選型
+<details>
+<summary><b>技術選型</b></summary>
 
 | 層 | 選擇 |
 |---|---|
 | Web 框架 | Django |
-| 資料庫 | MySQL 8（遞迴 CTE） |
+| 資料庫 | MySQL 8 或 PostgreSQL 16（遞迴 CTE） |
 | 前端 | HTMX + Alpine.js，伺服器渲染，無建置流程 |
-| 試算表 | pandas · openpyxl |
+| 試算表 | openpyxl |
 | 背景任務 | 以資料庫為佇列 + 獨立 Worker |
-| 共享快取 | Redis，或退回資料庫 / 行程內記憶體 |
+| 共享快取 | 資料庫（預設）或 Redis |
 | 對話通道（選配） | Bot Framework Web Chat · Direct Line |
+
+</details>
 
 ## 關於本 repo
 
-設計文件與 skills 都是依照本架構從零獨立實作，不含任何專有程式碼或真實資料。
-文中所有名稱、編號與數字皆為示意。
+設計文件與 skills 都是依照本架構從零獨立實作，不含任何專有程式碼或真實資料。文中所有名稱、編號與數字皆為示意。
 
-## 授權
-
-[MIT](LICENSE)
+以 [MIT](LICENSE) 授權釋出。

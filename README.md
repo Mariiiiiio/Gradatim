@@ -1,28 +1,30 @@
 <div align="center">
-<h1> Gradatim </h1>
+
+**English** · [繁體中文](README.zh-TW.md)
+
+<h1>Gradatim</h1>
+
 <img src="docs/images/hero.en.png" alt="Gradatim" width="100%"/>
 
 ### Know what depends on what — before something breaks.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4F46E5.svg)](LICENSE)
-![Type](https://img.shields.io/badge/Claude%20Code-skills%20plugin-0D9488.svg)
-![Stack](https://img.shields.io/badge/stack-Django%20·%20MySQL%20·%20HTMX-0F172A.svg)
+![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20Code%20·%20Codex%20·%20Cursor-0D9488.svg)
+![Stack](https://img.shields.io/badge/stack-Django%20·%20MySQL%20·%20PostgreSQL%20·%20HTMX-0F172A.svg)
 
-**English** · [繁體中文](README.zh-TW.md)
+[Quick start](#quick-start) · [What's inside](#whats-inside) · [Why Gradatim](#why-gradatim) · [Use cases](#use-cases) · [How it works](#how-it-works) · [Features](#features) · [Architecture](#architecture)
+
 </div>
-
-## Build your own with Claude Code skills
 
 <img src="docs/images/demo.en.gif" alt="A prompt in Claude Code becomes a generated, tested and deployed Gradatim platform, then the architecture is drawn" width="100%"/>
 
-<sub>Full-resolution video: [docs/media/gradatim-intro.en.mp4](docs/media/gradatim-intro.en.mp4)</sub>
+<p align="center"><sub>Full-resolution video: <a href="docs/media/gradatim-intro.en.mp4">docs/media/gradatim-intro.en.mp4</a></sub></p>
 
-Gradatim ships as a set of [Agent Skills](https://skills.sh). Describe your domain,
-and they generate a working platform for it: Django, MySQL or PostgreSQL, Docker Compose or a local run.
+## Quick start
 
-### Install
+Gradatim ships as a set of [Agent Skills](https://skills.sh). Describe your domain, and they generate a working platform for it.
 
-Works with any agent that reads Agent Skills, including Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot:
+**1. Install** in any agent that reads Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and more):
 
 ```bash
 npx skills add Mariiiiiio/Gradatim --skill '*'
@@ -79,13 +81,15 @@ cp -R Gradatim/skills/gradatim-* <skills directory>/
 
 </details>
 
-**Requirements.** Python 3.10 or later, with `pip install pyyaml jsonschema` for the generator. To run the generated platform: Docker, or your own MySQL 8 or PostgreSQL 16.
-
-### Use
-
-Ask in plain words, for example:
+**2. Describe your domain** in plain words:
 
 > *"Build me a dependency platform for our warehouse network. Hubs feed distribution centers, which feed stores. Here are my spreadsheet's columns: …"*
+
+**3. Get a tested platform.** The skills write your `domain.yaml`, generate a Django project, test it against networkx on your database, and deploy it with Docker Compose or on your own machine.
+
+**Requirements:** Python 3.10 or later, `pip install pyyaml jsonschema` for the generator, and Docker or your own MySQL 8 / PostgreSQL 16 to run the platform.
+
+## What's inside
 
 | Skill | What it does |
 |---|---|
@@ -97,38 +101,27 @@ Ask in plain words, for example:
 | `gradatim-deploy` | Docker Compose or local run, env template, CI, production checklist |
 | `gradatim-verify` | Synthetic data and networkx ground truth that every generated project is tested against |
 
-Every generated project carries its own tests. They compare upstream, downstream and shared-upstream answers
-against networkx, check that import, export and re-import give back the same graph, and confirm that the
-assistant's database account cannot write.
+Every generated project carries its own tests. They compare upstream, downstream and shared-upstream answers against networkx, check that import, export and re-import give back the same graph, and confirm that the assistant's database account cannot write.
 
-## The problem
+## Why Gradatim
 
-In most organisations, critical dependency knowledge lives in **one enormous spreadsheet**.
-Each row describes a full path from a root asset down to a leaf, so the same upstream
-asset is copied into thousands of rows. People can read it, but nobody can quickly answer:
+In most organisations, critical dependency knowledge lives in **one enormous spreadsheet**. Each row describes a full path from a root asset down to a leaf, so the same upstream asset is copied into thousands of rows. People can read it, but nobody can quickly answer:
 
 - **Where does this asset get what it needs?** (upstream trace)
 - **If this fails, what goes down with it?** (blast radius)
 - **Do these two assets share a single point of failure?**
 - **Who changed this record, and can we undo it?**
 
-Answering by hand means filtering, cross-referencing, and hoping nothing was missed.
+**Gradatim** turns that spreadsheet into a **live, queryable dependency graph**. Operations, engineering and planning teams get instant answers, safe audited edits and a plain-language assistant. The source spreadsheet stays fully round-trippable, so your data is never locked in.
 
-## The solution
+<details>
+<summary><b>About the name</b></summary>
 
-**Gradatim** turns that spreadsheet into a **live, queryable dependency graph**.
-It gives operations, engineering and planning teams instant answers, safe audited edits,
-and a plain-language assistant. The source spreadsheet stays fully round-trippable,
-so your data is never locked in.
+*Gradatim* is Latin for **“step by step”**. The full name, ***Dependentia Gradatim Patefacta***, means *“dependencies, revealed step by step.”* That mirrors how the platform works: the tree opens one level at a time, and any chain can be traced one hop at a time. Its initials, **D · G · P**, come from the original working title, *Dependency Graph Platform*.
 
-### About the name
+</details>
 
-*Gradatim* is Latin for **“step by step”**. The full name, ***Dependentia Gradatim Patefacta***,
-means *“dependencies, revealed step by step.”* That mirrors how the platform works: the tree opens
-one level at a time, and any chain can be traced one hop at a time.
-Its initials, **D · G · P**, come from the original working title, *Dependency Graph Platform*.
-
-## Built for any dependency-heavy domain
+## Use cases
 
 <img src="docs/images/use-cases.en.png" alt="Use cases" width="100%"/>
 
@@ -149,7 +142,7 @@ Its initials, **D · G · P**, come from the original working title, *Dependency
 3. **Build the graph.** Repeated rows collapse into unique nodes and directed edges. Cycles are blocked before they are written.
 4. **Answer & act.** Trace, analyse impact, edit with full history, or export back to the original format.
 
-## Key capabilities
+## Features
 
 | | Capability | What you get |
 |---|---|---|
@@ -166,7 +159,7 @@ Its initials, **D · G · P**, come from the original working title, *Dependency
 | 💬 | **Plain-language assistant** | Ask in natural language; strictly read-only; runs fully on-premises |
 | 🔐 | **Role-based access** | Viewer / editor / admin, with a full audit log of assistant queries |
 
-## Why it's different
+### Design highlights
 
 - **Instant answers without heavy infrastructure.** The whole graph lives in process memory. Instances stay in sync through a tiny shared version number, so there's no per-request serialisation and no graph database to run.
 - **No message broker.** The database doubles as the job queue (`SELECT … FOR UPDATE SKIP LOCKED`), and the UI follows progress by HTMX polling.
@@ -179,25 +172,25 @@ Its initials, **D · G · P**, come from the original working title, *Dependency
 
 <img src="docs/images/architecture.en.png" alt="System architecture" width="100%"/>
 
-Full design notes are in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. They cover the data model, graph caching, the import pipeline, cycle detection, audit/restore, the query assistant and access control.
+Full design notes are in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**: the data model, graph caching, the import pipeline, cycle detection, audit/restore, the query assistant and access control.
 
-### Tech stack
+<details>
+<summary><b>Tech stack</b></summary>
 
 | Layer | Choice |
 |---|---|
 | Web framework | Django |
-| Database | MySQL 8 (recursive CTE) |
+| Database | MySQL 8 or PostgreSQL 16 (recursive CTE) |
 | Front end | HTMX + Alpine.js, server-rendered, no build step |
-| Spreadsheets | pandas · openpyxl |
+| Spreadsheets | openpyxl |
 | Background jobs | Database-backed queue + standalone worker |
-| Shared cache | Redis, or fall back to the database / in-process |
+| Shared cache | The database (default) or Redis |
 | Chat channel (optional) | Bot Framework Web Chat · Direct Line |
 
-## About this repository
+</details>
 
-The design documents and the skills are an independent, from-scratch implementation of the architecture.
-The repository contains no proprietary code and no real data. All names, IDs and figures are illustrative.
+## About
 
-## License
+The design documents and the skills are an independent, from-scratch implementation of the architecture. The repository contains no proprietary code and no real data. All names, IDs and figures are illustrative.
 
-[MIT](LICENSE)
+Licensed under [MIT](LICENSE).
