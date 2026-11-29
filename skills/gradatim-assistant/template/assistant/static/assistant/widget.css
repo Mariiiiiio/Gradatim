@@ -10,3 +10,4 @@
 #gradatim-assistant .ga-form { display: flex; gap: .4rem; }
 #gradatim-assistant .ga-form input { flex: 1; min-width: 0; }
 #gradatim-assistant .ga-pick { margin: .1rem .2rem .1rem 0; }
+#gradatim-assistant [hidden] { display: none !important; }

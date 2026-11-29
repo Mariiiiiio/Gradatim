@@ -35,6 +35,17 @@ python manage.py test verify
 
 Run on every database the project supports. A pass on one engine says nothing about the other.
 
+## Browser check
+
+Django tests cannot run HTMX or Alpine. With the site running and data imported, check the tree and the assistant panel in a real browser:
+
+```
+pip install playwright && playwright install chromium
+python scripts/ui_check.py http://127.0.0.1:8000 USERNAME PASSWORD
+```
+
+`UI_CHECK_BROWSER_CHANNEL=chrome` uses an installed Google Chrome instead. It expands three tree levels and asserts each stays open, and that the assistant panel stays hidden until its toggle is pressed.
+
 ## When a check fails
 
 Trust the oracle first. It is small and independent. Fix the app, not the expectation. If `expected.json` itself looks wrong, rerun `synth.py` with the same seed and compare with networkx by hand before touching anything.
@@ -43,4 +54,4 @@ Trust the oracle first. It is small and independent. Fix the app, not the expect
 
 ## 中文摘要
 
-驗證以 `tools/synth.py` 產生的合成資料與 networkx 標準答案為準，App 自己算的結果必須與之完全一致。`python manage.py test verify` 涵蓋：核心查詢對照、試算表匯入後對照、匯入→匯出→再匯入往返、查詢助理連線被資料庫拒絕寫入。每一種支援的資料庫都要各跑一次；測試失敗時先相信標準答案，修 App 而不是改答案。
+驗證以 `tools/synth.py` 產生的合成資料與 networkx 標準答案為準，App 自己算的結果必須與之完全一致。`python manage.py test verify` 涵蓋：核心查詢對照、試算表匯入後對照、匯入→匯出→再匯入往返、查詢助理連線被資料庫拒絕寫入。每一種支援的資料庫都要各跑一次；介面行為另以 `scripts/ui_check.py` 在真實瀏覽器中檢查樹狀圖展開與助理面板；測試失敗時先相信標準答案，修 App 而不是改答案。

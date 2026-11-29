@@ -120,6 +120,10 @@
 
 ## 用 Claude Code skills 建一套自己的
 
+<img src="docs/images/demo.gif" alt="在 Claude Code 輸入需求，產生、測試並部署 Gradatim 平台，再畫出架構圖" width="100%"/>
+
+<sub>高畫質影片：[docs/media/gradatim-intro.mp4](docs/media/gradatim-intro.mp4)</sub>
+
 Gradatim 以一組 [Claude Code](https://claude.com/claude-code) skills 發佈。描述你的領域，
 就能產生一套可運作的平台：Django、MySQL 或 PostgreSQL、Docker Compose 或本機執行。
 
