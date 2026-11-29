@@ -109,7 +109,7 @@ erDiagram
 ```
 
 | Entity | Role |
-|---|---|
+| --- | --- |
 | Node | Graph vertex |
 | Edge | Directed graph edge |
 | PathSummary | Denormalised summary of a leaf's upstream chain, for fast list views |
@@ -141,7 +141,7 @@ and group merging would silently break.
 The whole graph is loaded into plain in-memory structures **inside each process**.
 The shared cache stores only a **version number**.
 
-```
+```text
 Read:  compare the shared-cache version
          ├─ same      → use the in-process snapshot (zero serialisation)
          └─ different → rebuild from the database
@@ -203,7 +203,7 @@ the file can be dry-run imported automatically to verify the round-trip.
 ### 4.6 Graph integrity checks
 
 | Check | Approach | Why |
-|---|---|---|
+| --- | --- | --- |
 | Cycle before write | Recursive CTE over the target's ancestors | A single-point query is cheapest in the database |
 | Cycles across the whole graph | Kahn topological peeling (non-recursive) | Recursive DFS hits the recursion limit; a full-graph CTE builds a transitive closure that overflows temp tables |
 | Others | Orphans, multiple roots, container overflow, slot-sequence gaps, un-refined generic categories | |
@@ -227,7 +227,7 @@ runtime, so the file works fully offline once generated.
 ### 5.1 Two integration tracks
 
 | Track | Front end | Intent understanding | Auth |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | A (default) | Built-in widget | Rule-based (keywords + token splitting) | Web session |
 | B (optional) | Bot Framework Web Chat | External chat platform | API key / short-lived token |
 
@@ -236,7 +236,7 @@ In track B the long-lived secret stays on the server, and the browser only recei
 
 ### 5.2 Request flow
 
-```
+```text
 User input
   → Intent parsing
        · Write intent (create / update / delete …) → refused
@@ -264,7 +264,7 @@ use the primary connection.
 ## 6. Access control & sessions
 
 | Role | Can do |
-|---|---|
+| --- | --- |
 | viewer | Search & export, dependency tree, download offline snapshots, assistant |
 | editor | + data maintenance, edge maintenance, import / reverse export, change log & restore |
 | admin | + user management, create / delete offline snapshots |
@@ -281,3 +281,12 @@ use the primary connection.
 - **New features don't modify existing queries.** The assistant is layered on top through the router and a separate graph-algorithm module.
 - **Every piece of infrastructure removed is one less failure point.** The database doubles as the job queue, the shared cache can fall back to the database, and the front end has no build step.
 - **Fail safe by default.** Debug mode is off unless enabled, secrets come only from environment variables, and the assistant defaults to closed-network operation.
+
+## 8. Design highlights
+
+- **Instant answers without heavy infrastructure.** The whole graph lives in process memory. Instances stay in sync through a tiny shared version number, so there's no per-request serialisation and no graph database to run.
+- **No message broker.** The database doubles as the job queue (`SELECT … FOR UPDATE SKIP LOCKED`), and the UI follows progress by HTMX polling.
+- **An assistant that cannot write, by construction.** It is read-only at three layers: a SELECT-only database account, an ORM router that raises on any write, and an API that rejects write intents.
+- **Works in closed networks.** The default assistant uses rule-based intent parsing and needs no LLM or outbound connection. An external chat platform can be plugged in when allowed.
+- **No lock-in.** A lossless round-trip back to the original spreadsheet format is a first-class feature, not an afterthought.
+- **Single source of truth.** ID composition, column schema and spec parsing are each implemented exactly once.
