@@ -13,9 +13,9 @@
 
 ## Build your own with Claude Code skills
 
-<img src="docs/images/demo.gif" alt="A prompt in Claude Code becomes a generated, tested and deployed Gradatim platform, then the architecture is drawn" width="100%"/>
+<img src="docs/images/demo.en.gif" alt="A prompt in Claude Code becomes a generated, tested and deployed Gradatim platform, then the architecture is drawn" width="100%"/>
 
-<sub>Full-resolution video: [docs/media/gradatim-intro.mp4](docs/media/gradatim-intro.mp4)</sub>
+<sub>Full-resolution video: [docs/media/gradatim-intro.en.mp4](docs/media/gradatim-intro.en.mp4)</sub>
 
 Gradatim ships as a set of [Claude Code](https://claude.com/claude-code) skills. Describe your domain,
 and they generate a working platform for it: Django, MySQL or PostgreSQL, Docker Compose or a local run.
