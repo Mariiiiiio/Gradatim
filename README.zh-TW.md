@@ -32,7 +32,7 @@ npx skills add Mariiiiiio/Gradatim --skill '*'
 
 請一次安裝全部七個 skills。`gradatim-build` 會從相鄰的資料夾讀取其他 skills 的範本。
 
-<details>
+<details open>
 <summary><b>Claude Code</b>：外掛市集（建議，可自動更新）</summary>
 
 ```text
@@ -44,7 +44,7 @@ npx skills add Mariiiiiio/Gradatim --skill '*'
 
 </details>
 
-<details>
+<details open>
 <summary><b>Codex</b></summary>
 
 ```bash
@@ -56,14 +56,14 @@ npx skills add Mariiiiiio/Gradatim --skill '*' -a codex -g     # 所有專案：
 
 </details>
 
-<details>
+<details open>
 <summary><b>Cursor</b>、Gemini CLI、GitHub Copilot 與其他支援 Agent Skills 的工具</summary>
 
 用 `-a` 指定工具，例如 `-a cursor`、`-a gemini-cli` 或 `-a github-copilot`。加上 `-g` 會安裝到使用者層級，所有專案都能用。之後以 `npx skills update` 更新。
 
 </details>
 
-<details>
+<details open>
 <summary><b>手動安裝</b>（任何工具）</summary>
 
 ```bash
@@ -114,7 +114,7 @@ cp -R Gradatim/skills/gradatim-* <skills 目錄>/
 
 **Gradatim** 把那份試算表變成一張**即時、可查詢的依賴關係圖**。維運、工程、規劃團隊能立即得到答案，安全地修改資料並留下完整稽核，也能用口語提問。原始試算表格式可完整還原，資料永遠不會被系統綁住。
 
-<details>
+<details open>
 <summary><b>名稱由來</b></summary>
 
 *Gradatim* 是拉丁文的 **「一步一步地」**。全名 ***Dependentia Gradatim Patefacta*** 的意思是 **「依賴關係，逐層揭示」**，正是平台的運作方式：依賴樹一層層展開，任何一條依賴鏈都能一節一節追溯。三個字的首字母 **D · G · P**，來自最初的工作名稱 *Dependency Graph Platform*。
@@ -174,7 +174,7 @@ cp -R Gradatim/skills/gradatim-* <skills 目錄>/
 
 完整設計說明見 **[docs/ARCHITECTURE.zh-TW.md](docs/ARCHITECTURE.zh-TW.md)**，涵蓋資料模型、圖形快取、匯入管線、環路偵測、稽核與還原、查詢助理與權限控管。
 
-<details>
+<details open>
 <summary><b>技術選型</b></summary>
 
 | 層 | 選擇 |

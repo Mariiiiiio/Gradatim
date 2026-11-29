@@ -32,7 +32,7 @@ npx skills add Mariiiiiio/Gradatim --skill '*'
 
 Install all seven skills together. `gradatim-build` reads the other skills' templates from the folders next to it.
 
-<details>
+<details open>
 <summary><b>Claude Code</b>: plugin marketplace (recommended, gets updates)</summary>
 
 ```text
@@ -44,7 +44,7 @@ To follow updates, run `/plugin`, open **Marketplaces**, select **gradatim** and
 
 </details>
 
-<details>
+<details open>
 <summary><b>Codex</b></summary>
 
 ```bash
@@ -56,14 +56,14 @@ Start a new Codex session after installing.
 
 </details>
 
-<details>
+<details open>
 <summary><b>Cursor</b>, Gemini CLI, GitHub Copilot and other Agent Skills hosts</summary>
 
 Pick the agent with `-a`, for example `-a cursor`, `-a gemini-cli` or `-a github-copilot`. Add `-g` to install for every project instead of the current one. Update later with `npx skills update`.
 
 </details>
 
-<details>
+<details open>
 <summary><b>Manual install</b> (any agent)</summary>
 
 ```bash
@@ -114,7 +114,7 @@ In most organisations, critical dependency knowledge lives in **one enormous spr
 
 **Gradatim** turns that spreadsheet into a **live, queryable dependency graph**. Operations, engineering and planning teams get instant answers, safe audited edits and a plain-language assistant. The source spreadsheet stays fully round-trippable, so your data is never locked in.
 
-<details>
+<details open>
 <summary><b>About the name</b></summary>
 
 *Gradatim* is Latin for **“step by step”**. The full name, ***Dependentia Gradatim Patefacta***, means *“dependencies, revealed step by step.”* That mirrors how the platform works: the tree opens one level at a time, and any chain can be traced one hop at a time. Its initials, **D · G · P**, come from the original working title, *Dependency Graph Platform*.
@@ -174,7 +174,7 @@ In most organisations, critical dependency knowledge lives in **one enormous spr
 
 Full design notes are in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**: the data model, graph caching, the import pipeline, cycle detection, audit/restore, the query assistant and access control.
 
-<details>
+<details open>
 <summary><b>Tech stack</b></summary>
 
 | Layer | Choice |
