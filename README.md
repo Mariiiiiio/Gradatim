@@ -1,7 +1,5 @@
 <div align="center">
 
-**English** · [繁體中文](README.zh-TW.md)
-
 <h1><img src="docs/images/hero.en.png" alt="Gradatim. Dependencies, revealed step by step." width="100%"></h1>
 
 **Agent skills that turn your dependency spreadsheet into a tested, deployable graph platform.<br>Upstream trace, impact analysis, audited edits, round-trip export and a read-only assistant.**
@@ -11,11 +9,13 @@
 [![Databases](https://img.shields.io/badge/database-MySQL%20·%20PostgreSQL-4F46E5?style=flat-square)](#how-it-works)
 [![MIT license](https://img.shields.io/badge/license-MIT-555555?style=flat-square)](LICENSE)
 
+**English** · [繁體中文](README.zh-TW.md)
+
 [Install](#install) · [How it compares](#how-it-compares) · [What it makes](#what-it-makes) · [Use cases](#use-cases) · [How it works](#how-it-works) · [It's working if…](#its-working-if) · [When not to use](#when-not-to-use)
 
-<code>npx skills add Mariiiiiio/Gradatim --skill '*'</code>
+<b>Install:</b> <code>npx skills add Mariiiiiio/Gradatim --skill '*'</code>
 
-<br><br>
+<br>
 
 <img src="docs/images/demo.en.gif" alt="A prompt in Claude Code becomes a generated, tested and deployed Gradatim platform, then the architecture is drawn" width="100%">
 

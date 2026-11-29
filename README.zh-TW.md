@@ -1,7 +1,5 @@
 <div align="center">
 
-[English](README.md) · **繁體中文**
-
 <h1><img src="docs/images/hero.zh.png" alt="Gradatim：依賴關係，逐層揭示" width="100%"></h1>
 
 **把你的依賴關係試算表，變成經過驗證、可直接部署的依賴圖平台的 Agent Skills。<br>上游追溯、影響分析、可稽核的編修、往返匯出，以及唯讀查詢助理。**
@@ -11,11 +9,13 @@
 [![Databases](https://img.shields.io/badge/database-MySQL%20·%20PostgreSQL-4F46E5?style=flat-square)](#運作方式)
 [![MIT license](https://img.shields.io/badge/license-MIT-555555?style=flat-square)](LICENSE)
 
+[English](README.md) · **繁體中文**
+
 [安裝](#安裝) · [與其他做法比較](#與其他做法比較) · [實際畫面](#實際畫面) · [應用場景](#應用場景) · [運作方式](#運作方式) · [確認運作正常](#確認運作正常) · [不適用的情況](#不適用的情況)
 
-<code>npx skills add Mariiiiiio/Gradatim --skill '*'</code>
+<b>安裝：</b> <code>npx skills add Mariiiiiio/Gradatim --skill '*'</code>
 
-<br><br>
+<br>
 
 <img src="docs/images/demo.gif" alt="在 Claude Code 輸入需求，產生、測試並部署 Gradatim 平台，再畫出架構圖" width="100%">
 
