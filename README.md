@@ -11,6 +11,38 @@
 **English** · [繁體中文](README.zh-TW.md)
 </div>
 
+## Build your own with Claude Code skills
+
+<img src="docs/images/demo.gif" alt="A prompt in Claude Code becomes a generated, tested and deployed Gradatim platform, then the architecture is drawn" width="100%"/>
+
+<sub>Full-resolution video: [docs/media/gradatim-intro.mp4](docs/media/gradatim-intro.mp4)</sub>
+
+Gradatim ships as a set of [Claude Code](https://claude.com/claude-code) skills. Describe your domain,
+and they generate a working platform for it: Django, MySQL or PostgreSQL, Docker Compose or a local run.
+
+```text
+/plugin marketplace add Mariiiiiio/gradatim
+/plugin install gradatim@gradatim
+```
+
+Then ask in plain words, for example:
+
+> *"Build me a dependency platform for our warehouse network. Hubs feed distribution centers, which feed stores. Here are my spreadsheet's columns: …"*
+
+| Skill | What it does |
+|---|---|
+| `gradatim-domain` | Writes and validates `domain.yaml`: your categories, levels, ID rule and spreadsheet columns |
+| `gradatim-build` | Generates the project from `domain.yaml` and the modules you pick |
+| `gradatim-core` | Nodes, edges, in-memory graph, ID rule, cycle checks, audit & restore, roles, web UI |
+| `gradatim-ingest` | Spreadsheet cleaning and import through a database job queue, round-trip export |
+| `gradatim-assistant` | Bilingual rule-based query assistant; writes are refused by the database itself |
+| `gradatim-deploy` | Docker Compose or local run, env template, CI, production checklist |
+| `gradatim-verify` | Synthetic data and networkx ground truth that every generated project is tested against |
+
+Every generated project carries its own tests. They compare upstream, downstream and shared-upstream answers
+against networkx, check that import, export and re-import give back the same graph, and confirm that the
+assistant's database account cannot write.
+
 ## The problem
 
 In most organisations, critical dependency knowledge lives in **one enormous spreadsheet**.
@@ -102,38 +134,6 @@ Full design notes are in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. They 
 | Background jobs | Database-backed queue + standalone worker |
 | Shared cache | Redis, or fall back to the database / in-process |
 | Chat channel (optional) | Bot Framework Web Chat · Direct Line |
-
-## Build your own with Claude Code skills
-
-<img src="docs/images/demo.gif" alt="A prompt in Claude Code becomes a generated, tested and deployed Gradatim platform, then the architecture is drawn" width="100%"/>
-
-<sub>Full-resolution video: [docs/media/gradatim-intro.mp4](docs/media/gradatim-intro.mp4)</sub>
-
-Gradatim ships as a set of [Claude Code](https://claude.com/claude-code) skills. Describe your domain,
-and they generate a working platform for it: Django, MySQL or PostgreSQL, Docker Compose or a local run.
-
-```text
-/plugin marketplace add Mariiiiiio/gradatim
-/plugin install gradatim@gradatim
-```
-
-Then ask in plain words, for example:
-
-> *"Build me a dependency platform for our warehouse network. Hubs feed distribution centers, which feed stores. Here are my spreadsheet's columns: …"*
-
-| Skill | What it does |
-|---|---|
-| `gradatim-domain` | Writes and validates `domain.yaml`: your categories, levels, ID rule and spreadsheet columns |
-| `gradatim-build` | Generates the project from `domain.yaml` and the modules you pick |
-| `gradatim-core` | Nodes, edges, in-memory graph, ID rule, cycle checks, audit & restore, roles, web UI |
-| `gradatim-ingest` | Spreadsheet cleaning and import through a database job queue, round-trip export |
-| `gradatim-assistant` | Bilingual rule-based query assistant; writes are refused by the database itself |
-| `gradatim-deploy` | Docker Compose or local run, env template, CI, production checklist |
-| `gradatim-verify` | Synthetic data and networkx ground truth that every generated project is tested against |
-
-Every generated project carries its own tests. They compare upstream, downstream and shared-upstream answers
-against networkx, check that import, export and re-import give back the same graph, and confirm that the
-assistant's database account cannot write.
 
 ## About this repository
 
