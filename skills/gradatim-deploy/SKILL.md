@@ -32,7 +32,7 @@ The image runs as a non-root user, its code is read-only to that user, and `.doc
 
 ## Local
 
-Create the database on your own server, set `DB_*` in `.env`, then `./run_local.sh` (macOS, Linux) or `powershell -ExecutionPolicy Bypass -File run_local.ps1` (Windows). The script makes `.venv`, installs requirements, runs `tools/prepare.py` (which names the settings to fix when the database is unreachable), then the dev server and, with ingest, the worker. Ctrl-C stops both. Shell variables win over `.env`.
+Create the database on your own server, set `DB_*` in `.env`, then `./run_local.sh` (macOS, Linux) or `powershell -ExecutionPolicy Bypass -File run_local.ps1` (Windows) (`run_local.ps1` has not been executed yet; treat it as untested). The script makes `.venv`, installs requirements, runs `tools/prepare.py` (which names the settings to fix when the database is unreachable), then the dev server and, with ingest, the worker. Ctrl-C stops both. Shell variables win over `.env`.
 
 ## Settings
 
@@ -75,4 +75,4 @@ Production steps (DEBUG, keys, hosts, cookies, cache, worker, backups, ingest fi
 
 ## 中文摘要
 
-`--deploy docker`（預設）產生 Docker Compose：`db`（MySQL 8.0 或 PostgreSQL 16，含健康檢查與資料卷）、一次性的 `setup`（等待資料庫、migrate、建立快取表、有助理模組時建立唯讀帳號，每次啟動都可重複執行）、gunicorn `web`、有匯入模組時的 `worker`（與 web 共用 `ingest-data` 資料卷），以及以 `--profile redis` 啟用的 Redis。密鑰只放在 `.env`，不會進入映像檔。`--deploy local` 產生 `run_local.sh` 與 `run_local.ps1`，連使用者自己的資料庫，無法連線時會指出該檢查哪些設定。兩種模式都有 `.env.example`（列出所有變數）、`DEPLOY.md`（上線檢查清單）與專案 CI。本 repo 的 `skills.yml` 對四個範例領域（其中一個使用中文欄位）× 兩種資料庫執行產生後的測試，並對一個 Compose 專案做 `/login/` 冒煙測試。
+`--deploy docker`（預設）產生 Docker Compose：`db`（MySQL 8.0 或 PostgreSQL 16，含健康檢查與資料卷）、一次性的 `setup`（等待資料庫、migrate、建立快取表、有助理模組時建立唯讀帳號，每次啟動都可重複執行）、gunicorn `web`、有匯入模組時的 `worker`（與 web 共用 `ingest-data` 資料卷），以及以 `--profile redis` 啟用的 Redis。密鑰只放在 `.env`，不會進入映像檔。`--deploy local` 產生 `run_local.sh` 與 `run_local.ps1`（`run_local.ps1` 尚未實際執行驗證），連使用者自己的資料庫，無法連線時會指出該檢查哪些設定。兩種模式都有 `.env.example`（列出所有變數）、`DEPLOY.md`（上線檢查清單）與專案 CI。本 repo 的 `skills.yml` 對四個範例領域（其中一個使用中文欄位）× 兩種資料庫執行產生後的測試，並對一個 Compose 專案做 `/login/` 冒煙測試。
