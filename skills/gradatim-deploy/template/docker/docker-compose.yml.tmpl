@@ -1,0 +1,57 @@
+# Secrets come from .env (copy .env.example). Nothing secret is baked into the image.
+# Start: docker compose up -d --build. Add --profile redis to run the optional Redis cache.
+
+x-app: &app
+  build: .
+  # One tag for setup, web and worker, so the image is built once per project.
+  image: ${COMPOSE_PROJECT_NAME:-gradatim}-app
+  env_file:
+    - path: .env
+      required: false
+  environment: &app-env
+    DB_ENGINE: @@{db}
+    DB_HOST: db
+    DB_PORT: "@@{db_port}"
+    DB_NAME: ${DB_NAME:-gradatim}
+    DB_USER: ${DB_USER:-gradatim}
+    DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+    GRADATIM_INGEST_DIR: /data/ingest
+  volumes:
+    - ingest-data:/data/ingest
+  restart: unless-stopped
+
+services:
+@@{db_service}
+  # Runs once per `up`, before web and worker, so migrations never race a second container.
+  setup:
+    <<: *app
+    command: ["setup"]
+    restart: "no"
+@@{setup_env}    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    command: ["web"]
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "docker/healthcheck.py"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+@@{worker_service}  redis:
+    image: redis:7-alpine
+    profiles: ["redis"]
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  ingest-data:

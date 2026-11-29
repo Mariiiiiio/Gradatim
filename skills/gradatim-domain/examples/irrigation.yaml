@@ -1,0 +1,30 @@
+schema_version: 1
+name: irrigation
+title: {en: Irrigation Network, zh-TW: 灌溉系統}
+categories:
+  - {key: reservoir, label: {en: Reservoir,        zh-TW: 蓄水池}, level: 1}
+  - {key: pump,      label: {en: Pump Station,     zh-TW: 抽水站}, level: 2}
+  - {key: main_pipe, label: {en: Main Pipeline,    zh-TW: 主管線}, level: 3}
+  - {key: district,  label: {en: Irrigation Zone,  zh-TW: 灌溉區}, level: 4}
+  - {key: bed,       label: {en: Seedbed,          zh-TW: 苗床},   level: 5}
+id:
+  template: "{zone}-{category}-{code}"
+sheet:
+  zone_column: 地區
+  path:
+    - {column: 蓄水池, category: reservoir}
+    - {column: 抽水站, category: pump}
+    - {column: 主管線, category: main_pipe}
+    - {column: 灌溉區, category: district}
+    - {column: 苗床,   category: bed}
+  attributes:
+    - {column: 負責人, key: manager, category: district}
+    - {column: 作物,   key: crop,    category: bed}
+  ignore_columns: [備註]
+assistant:
+  synonyms:
+    bed: [苗床, 苗圃]
+    pump: [抽水站, 泵浦, 泵站]
+    district: [灌溉區, 灌區]
+    main_pipe: [主管線, 管線]
+    reservoir: [蓄水池, 水池]

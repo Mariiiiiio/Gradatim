@@ -1,0 +1,28 @@
+schema_version: 1
+name: it-infra
+title: {en: IT Service Dependencies, zh-TW: IT 服務依賴}
+categories:
+  - {key: region,   label: {en: Region,   zh-TW: 區域},   level: 1}
+  - {key: cluster,  label: {en: Cluster,  zh-TW: 叢集},   level: 2}
+  - {key: database, label: {en: Database, zh-TW: 資料庫}, level: 3}
+  - {key: cache,    label: {en: Cache,    zh-TW: 快取},   level: 3}
+  - {key: service,  label: {en: Service,  zh-TW: 服務},   level: 4}
+id:
+  template: "{code}_{zone}"
+sheet:
+  sheet_name: Dependencies
+  zone_column: Environment
+  path:
+    - {column: Region,   category: region}
+    - {column: Cluster,  category: cluster}
+    - {column: Database, category: database}
+    - {column: Cache,    category: cache}
+    - {column: Service,  category: service}
+  attributes:
+    - {column: Owner Team, key: owner, category: service}
+    - {column: Tier,       key: tier,  category: service}
+  ignore_columns: [Notes]
+assistant:
+  synonyms:
+    database: [db, 資料庫, DB]
+    service: [svc, app, 服務, 應用]

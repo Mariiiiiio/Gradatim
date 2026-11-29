@@ -1,0 +1,23 @@
+schema_version: 1
+name: logistics
+title: {en: Logistics Network, zh-TW: 物流配送網路}
+categories:
+  - {key: hub,   label: {en: Hub,                 zh-TW: 轉運中心}, level: 1}
+  - {key: dc,    label: {en: Distribution Center, zh-TW: 物流中心}, level: 2}
+  - {key: depot, label: {en: Depot,               zh-TW: 配送站},   level: 3}
+  - {key: store, label: {en: Store,               zh-TW: 門市},     level: 4}
+id:
+  template: "{zone}-{code}"
+sheet:
+  zone_column: Region
+  path:
+    - {column: Hub,   category: hub}
+    - {column: DC,    category: dc}
+    - {column: Depot, category: depot}
+    - {column: Store, category: store}
+  attributes:
+    - {column: Store Manager, key: manager, category: store}
+assistant:
+  synonyms:
+    store: [shop, 店, 門市, 店鋪]
+    dc: [warehouse, 倉庫, 物流中心]

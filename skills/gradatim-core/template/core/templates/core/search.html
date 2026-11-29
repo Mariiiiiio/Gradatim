@@ -1,0 +1,13 @@
+{% extends "core/base.html" %}{% load gradatim %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1>Search</h1>
+<form hx-get="{% url 'search' %}" hx-target="#results" hx-trigger="input changed delay:300ms from:input, change from:select, submit" hx-push-url="true">
+  <input name="q" value="{{ q }}" placeholder="code or node ID" autofocus>
+  <select name="category"><option value="">any category</option>
+    {% for c in categories %}<option value="{{ c.key }}" {% if c.key == category %}selected{% endif %}>{{ c.key|cat }}</option>{% endfor %}
+  </select>
+  <button>Search</button>
+</form>
+<div id="results">{% include "core/_search_results.html" %}</div>
+{% endblock %}

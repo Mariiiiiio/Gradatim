@@ -1,0 +1,8 @@
+{% load gradatim %}
+<p class="muted">{{ total }} match{{ total|pluralize:"es" }}{% if truncated %}; showing the first {{ rows|length }}. Narrow the search to see the rest.{% endif %}</p>
+<table>
+  <tr><th>Node</th><th>Category</th><th>Zone</th><th>Status</th></tr>
+  {% for n in rows %}
+  <tr><td><a href="{% url 'node_detail' n.node_id %}">{{ n.node_id }}</a></td><td>{{ n.category|cat }}</td><td>{{ n.zone }}</td><td>{{ n.status }}</td></tr>
+  {% endfor %}
+</table>

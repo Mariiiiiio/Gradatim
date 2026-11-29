@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section style="max-width:360px;margin:3rem auto">
+  <h1>{{ domain_title }}</h1>
+  <form method="post">{% csrf_token %}
+    {% if form.errors %}<p class="bad">Wrong username or password.</p>{% endif %}
+    <p><label>Username<br><input name="username" autofocus required></label></p>
+    <p><label>Password<br><input type="password" name="password" required></label></p>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button>Log in</button>
+  </form>
+</section>
+{% endblock %}

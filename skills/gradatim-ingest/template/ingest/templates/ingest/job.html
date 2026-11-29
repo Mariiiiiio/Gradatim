@@ -1,0 +1,7 @@
+{% extends "core/base.html" %}
+{% block title %}{{ job.kind|capfirst }} job{% endblock %}
+{% block content %}
+<p><a href="{% url 'ingest_home' %}">Import / export</a></p>
+<h1>{{ job.kind|capfirst }} {% if job.input_name %}of {{ job.input_name }}{% endif %}</h1>
+{% include "ingest/_job.html" %}
+{% endblock %}

@@ -1,0 +1,13 @@
+<p>Replace <strong>{{ impact.old_id }}</strong> with <strong>{{ impact.new_id }}</strong>:</p>
+<ul>
+  {% for old, new in impact.moves %}<li>{{ old.0 }} → {{ old.1 }} becomes {{ new.0 }} → {{ new.1 }}</li>{% endfor %}
+  {% for e in impact.already_present %}<li class="muted">{{ e.0 }} → {{ e.1 }} already exists</li>{% endfor %}
+  <li>{{ impact.old_id }} is marked inactive</li>
+</ul>
+{% if impact.ok %}
+<form hx-post="{% url 'node_replace' impact.old_id %}" hx-confirm="Replace {{ impact.old_id }} with {{ impact.new_id }}?">
+  <input type="hidden" name="new_id" value="{{ impact.new_id }}"><button class="danger">Replace</button>
+</form>
+{% else %}
+{% for b in impact.blockers %}<p class="notice">{{ b }}</p>{% endfor %}
+{% endif %}

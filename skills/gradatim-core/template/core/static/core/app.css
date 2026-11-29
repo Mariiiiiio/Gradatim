@@ -1,0 +1,27 @@
+:root { --fg: #1d2330; --muted: #677089; --line: #d9dde6; --bg: #f7f8fa; --accent: #2f5bd3; --bad: #b42318; --ok: #157f3b; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+header { display: flex; gap: 1rem; align-items: center; padding: .6rem 1rem; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+header nav { display: flex; gap: .9rem; flex: 1; flex-wrap: wrap; }
+header form { margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+section { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin-bottom: 1rem; }
+h1 { font-size: 1.35rem; } h2 { font-size: 1.05rem; margin-top: 0; }
+input, select, textarea, button { font: inherit; padding: .3rem .45rem; }
+button { cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 4px; }
+button.danger { color: var(--bad); border-color: var(--bad); }
+.muted { color: var(--muted); }
+.bad { color: var(--bad); } .ok { color: var(--ok); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.tree ul, .up ul { list-style: none; padding-left: 1.1rem; margin: .2rem 0; }
+.tree > ul, .up > ul { padding-left: 0; }
+.tag { display: inline-block; padding: 0 .35rem; border: 1px solid var(--line); border-radius: 3px; font-size: .8rem; color: var(--muted); }
+.notice { padding: .4rem .6rem; border-left: 3px solid var(--bad); background: #fff4f2; margin: .4rem 0; }
+.toasts { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: .5rem; z-index: 10; }
+.toast { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--bad); padding: .5rem .8rem; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.toast.success { border-left-color: var(--ok); }
+form.inline { display: inline; }

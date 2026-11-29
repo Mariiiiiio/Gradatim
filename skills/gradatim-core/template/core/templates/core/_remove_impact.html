@@ -1,0 +1,6 @@
+<p>Removing <strong>{{ impact.node_id }}</strong> deletes {{ impact.edges|length }} edge{{ impact.edges|length|pluralize }}.</p>
+{% if impact.new_roots %}<p>Left without a parent: {{ impact.new_roots|join:", " }}</p>{% endif %}
+{% if impact.cut_off %}<p class="notice">No root reaches these any more: {{ impact.cut_off|join:", " }}</p>{% endif %}
+<form hx-post="{% url 'node_remove' impact.node_id %}" hx-confirm="Remove {{ impact.node_id }}? It can be restored from the change log.">
+  <button class="danger">Remove</button>
+</form>

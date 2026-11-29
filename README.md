@@ -6,7 +6,7 @@
 ### Know what depends on what — before something breaks.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4F46E5.svg)](LICENSE)
-![Type](https://img.shields.io/badge/type-architecture%20reference-0D9488.svg)
+![Type](https://img.shields.io/badge/Claude%20Code-skills%20plugin-0D9488.svg)
 ![Stack](https://img.shields.io/badge/stack-Django%20·%20MySQL%20·%20HTMX-0F172A.svg)
 
 **English** · [繁體中文](README.zh-TW.md)
@@ -118,10 +118,42 @@ Full design notes are in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. They 
 
 ---
 
+## Build your own with Claude Code skills
+
+<img src="docs/images/demo.gif" alt="A prompt in Claude Code becomes a generated, tested and deployed Gradatim platform, then the architecture is drawn" width="100%"/>
+
+<sub>Full-resolution video: [docs/media/gradatim-intro.mp4](docs/media/gradatim-intro.mp4)</sub>
+
+Gradatim ships as a set of [Claude Code](https://claude.com/claude-code) skills. Describe your domain,
+and they generate a working platform for it: Django, MySQL or PostgreSQL, Docker Compose or a local run.
+
+```text
+/plugin marketplace add Mariiiiiio/gradatim
+/plugin install gradatim@gradatim
+```
+
+Then ask in plain words, for example:
+
+> *"Build me a dependency platform for our warehouse network. Hubs feed distribution centers, which feed stores. Here are my spreadsheet's columns: …"*
+
+| Skill | What it does |
+|---|---|
+| `gradatim-domain` | Writes and validates `domain.yaml`: your categories, levels, ID rule and spreadsheet columns |
+| `gradatim-build` | Generates the project from `domain.yaml` and the modules you pick |
+| `gradatim-core` | Nodes, edges, in-memory graph, ID rule, cycle checks, audit & restore, roles, web UI |
+| `gradatim-ingest` | Spreadsheet cleaning and import through a database job queue, round-trip export |
+| `gradatim-assistant` | Bilingual rule-based query assistant; writes are refused by the database itself |
+| `gradatim-deploy` | Docker Compose or local run, env template, CI, production checklist |
+| `gradatim-verify` | Synthetic data and networkx ground truth that every generated project is tested against |
+
+Every generated project carries its own tests. They compare upstream, downstream and shared-upstream answers
+against networkx, check that import, export and re-import give back the same graph, and confirm that the
+assistant's database account cannot write.
+
 ## About this repository
 
-This repository publishes the **product features and system architecture design** only.
-It contains no source code and no real data. All names, IDs and figures are illustrative.
+The design documents and the skills are an independent, from-scratch implementation of the architecture.
+The repository contains no proprietary code and no real data. All names, IDs and figures are illustrative.
 
 ## License
 

@@ -1,0 +1,13 @@
+#gradatim-assistant { position: fixed; left: 1rem; bottom: 1rem; z-index: 20; font-size: 14px; }
+#gradatim-assistant .ga-toggle { box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+#gradatim-assistant .ga-panel { width: min(420px, calc(100vw - 2rem)); max-height: 70vh; display: flex;
+  flex-direction: column; margin: 0 0 .5rem; padding: .6rem; }
+#gradatim-assistant .ga-log { overflow-y: auto; flex: 1; display: grid; gap: .5rem; margin-bottom: .5rem; }
+#gradatim-assistant .ga-q { justify-self: end; background: #eef2fb; padding: .3rem .55rem; border-radius: 6px; }
+#gradatim-assistant .ga-a { border-left: 3px solid var(--line, #d9dde6); padding-left: .55rem; }
+#gradatim-assistant .ga-a.refused, #gradatim-assistant .ga-a.error { border-left-color: var(--bad, #b42318); }
+#gradatim-assistant .ga-a ul { margin: .25rem 0; padding-left: 1rem; }
+#gradatim-assistant .ga-form { display: flex; gap: .4rem; }
+#gradatim-assistant .ga-form input { flex: 1; min-width: 0; }
+#gradatim-assistant .ga-pick { margin: .1rem .2rem .1rem 0; }
+#gradatim-assistant [hidden] { display: none !important; }

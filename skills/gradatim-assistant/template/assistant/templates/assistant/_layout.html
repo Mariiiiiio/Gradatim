@@ -1,0 +1,13 @@
+{% load static %}<link rel="stylesheet" href="{% static 'assistant/widget.css' %}">
+<div id="gradatim-assistant" data-endpoint="{% url 'assistant_ask' %}" data-csrf="{{ csrf_token }}">
+  <button type="button" class="ga-toggle" aria-expanded="false" aria-controls="ga-panel">Ask · 詢問</button>
+  <section id="ga-panel" class="ga-panel" hidden>
+    <div class="ga-log" aria-live="polite"></div>
+    <form class="ga-form">
+      <input name="question" maxlength="500" autocomplete="off" required
+             placeholder="upstream of X · X 的下游">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</div>
+<script src="{% static 'assistant/widget.js' %}" defer></script>

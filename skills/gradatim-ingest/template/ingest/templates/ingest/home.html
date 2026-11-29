@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+{% block title %}Import / export{% endblock %}
+{% block content %}
+<h1>Import / export</h1>
+{% for e in errors %}<div class="notice">{{ e }}</div>{% endfor %}
+<div class="grid">
+<section>
+  <h2>Import a spreadsheet</h2>
+  <p class="muted">Columns: {{ domain.headers|join:", " }}{% if domain.sheet_name %}; sheet “{{ domain.sheet_name }}”{% endif %}.</p>
+  <form method="post" action="{% url 'ingest_upload' %}" enctype="multipart/form-data">{% csrf_token %}
+    <p><input type="file" name="file" accept=".xlsx" required></p>
+    <p><label><input type="checkbox" name="dry_run" value="1"> Dry run (check everything, write nothing)</label></p>
+    <p><label>Only zone <input name="zone" placeholder="all zones"></label>
+       <label><input type="checkbox" name="replace_zone" value="1"> Replace that zone</label></p>
+    <p><label>Audit <select name="audit">{% for m in audit_modes %}<option{% if m == "summary" %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label></p>
+    <button>Start import</button>
+  </form>
+</section>
+<section>
+  <h2>Export</h2>
+  <p class="muted">One row per root-to-sink path, in the import layout.</p>
+  <form method="post" action="{% url 'ingest_export' %}">{% csrf_token %}<button>Start export</button></form>
+</section>
+</div>
+<section>
+  <h2>Recent jobs</h2>
+  {% if jobs_truncated %}<p class="muted">Showing the latest {{ jobs|length }} of {{ jobs_total }} jobs.</p>{% endif %}
+  <table>
+    <tr><th>When</th><th>Kind</th><th>Status</th><th>File</th><th>By</th></tr>
+    {% for j in jobs %}
+    <tr><td><a href="{% url 'ingest_job' j.pk %}">{{ j.created_at|date:"Y-m-d H:i:s" }}</a></td><td>{{ j.kind }}</td>
+        <td><span class="tag">{{ j.status }}</span></td><td>{{ j.input_name }}</td><td>{{ j.created_by }}</td></tr>
+    {% empty %}<tr><td colspan="5" class="muted">No jobs yet.</td></tr>{% endfor %}
+  </table>
+</section>
+{% endblock %}

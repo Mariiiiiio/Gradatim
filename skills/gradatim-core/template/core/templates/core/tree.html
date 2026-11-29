@@ -1,0 +1,7 @@
+{% extends "core/base.html" %}
+{% block title %}Tree{% endblock %}
+{% block content %}
+<h1>Tree</h1>
+<p class="muted">Siblings with the same code, category and parents are shown as one group.</p>
+<section class="tree">{% include "core/_tree_groups.html" %}</section>
+{% endblock %}
