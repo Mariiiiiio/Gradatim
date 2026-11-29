@@ -19,15 +19,73 @@
 
 <sub>高畫質影片：[docs/media/gradatim-intro.mp4](docs/media/gradatim-intro.mp4)</sub>
 
-Gradatim 以一組 [Claude Code](https://claude.com/claude-code) skills 發佈。描述你的領域，
+Gradatim 以一組 [Agent Skills](https://skills.sh) 發佈。描述你的領域，
 就能產生一套可運作的平台：Django、MySQL 或 PostgreSQL、Docker Compose 或本機執行。
 
+### 安裝
+
+支援所有可讀取 Agent Skills 的 AI 工具，包括 Claude Code、Codex、Cursor、Gemini CLI 與 GitHub Copilot：
+
+```bash
+npx skills add Mariiiiiio/Gradatim --skill '*'
+```
+
+請一次安裝全部七個 skills。`gradatim-build` 會從相鄰的資料夾讀取其他 skills 的範本。
+
+<details>
+<summary><b>Claude Code</b>：外掛市集（建議，可自動更新）</summary>
+
 ```text
-/plugin marketplace add Mariiiiiio/gradatim
+/plugin marketplace add Mariiiiiio/Gradatim
 /plugin install gradatim@gradatim
 ```
 
-接著直接用口語描述，例如：
+要自動更新：執行 `/plugin`，開啟 **Marketplaces**，選擇 **gradatim**，再選 **Enable auto-update**。
+
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
+
+```bash
+npx skills add Mariiiiiio/Gradatim --skill '*' -a codex        # 目前專案：.agents/skills/
+npx skills add Mariiiiiio/Gradatim --skill '*' -a codex -g     # 所有專案：~/.agents/skills/
+```
+
+安裝後開啟新的 Codex 工作階段。
+
+</details>
+
+<details>
+<summary><b>Cursor</b>、Gemini CLI、GitHub Copilot 與其他支援 Agent Skills 的工具</summary>
+
+用 `-a` 指定工具，例如 `-a cursor`、`-a gemini-cli` 或 `-a github-copilot`。加上 `-g` 會安裝到使用者層級，所有專案都能用。之後以 `npx skills update` 更新。
+
+</details>
+
+<details>
+<summary><b>手動安裝</b>（任何工具）</summary>
+
+```bash
+git clone https://github.com/Mariiiiiio/Gradatim.git
+cp -R Gradatim/skills/gradatim-* <skills 目錄>/
+```
+
+| 工具 | 使用者層級的 skills 目錄 |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Codex | `~/.agents/skills/` |
+| Cursor | `~/.cursor/skills/` |
+| Gemini CLI | `~/.gemini/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` |
+
+</details>
+
+**需求**：Python 3.10 以上，產生器需要 `pip install pyyaml jsonschema`。執行產生出的平台需要 Docker，或你自己的 MySQL 8 / PostgreSQL 16。
+
+### 使用
+
+直接用口語描述，例如：
 
 > *「幫我建一個倉儲網路的依賴平台。轉運中心供貨給物流中心，物流中心再供貨給門市。我的 Excel 欄位是：……」*
 

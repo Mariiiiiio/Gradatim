@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "description": "Generate and deploy a dependency-graph platform for your own domain: spreadsheet import, upstream trace, impact analysis, audited edits, round-trip export and a read-only query assistant. 為你自己的領域產生並部署依賴圖平台。",
   "author": {"name": "Mariiiiiio"},
-  "homepage": "https://github.com/Mariiiiiio/gradatim",
-  "repository": "https://github.com/Mariiiiiio/gradatim",
+  "homepage": "https://github.com/Mariiiiiio/Gradatim",
+  "repository": "https://github.com/Mariiiiiio/Gradatim",
   "license": "MIT",
   "keywords": ["dependency-graph", "impact-analysis", "django", "htmx", "generator"]
 }

@@ -17,15 +17,73 @@
 
 <sub>Full-resolution video: [docs/media/gradatim-intro.en.mp4](docs/media/gradatim-intro.en.mp4)</sub>
 
-Gradatim ships as a set of [Claude Code](https://claude.com/claude-code) skills. Describe your domain,
+Gradatim ships as a set of [Agent Skills](https://skills.sh). Describe your domain,
 and they generate a working platform for it: Django, MySQL or PostgreSQL, Docker Compose or a local run.
 
+### Install
+
+Works with any agent that reads Agent Skills, including Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot:
+
+```bash
+npx skills add Mariiiiiio/Gradatim --skill '*'
+```
+
+Install all seven skills together. `gradatim-build` reads the other skills' templates from the folders next to it.
+
+<details>
+<summary><b>Claude Code</b>: plugin marketplace (recommended, gets updates)</summary>
+
 ```text
-/plugin marketplace add Mariiiiiio/gradatim
+/plugin marketplace add Mariiiiiio/Gradatim
 /plugin install gradatim@gradatim
 ```
 
-Then ask in plain words, for example:
+To follow updates, run `/plugin`, open **Marketplaces**, select **gradatim** and choose **Enable auto-update**.
+
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
+
+```bash
+npx skills add Mariiiiiio/Gradatim --skill '*' -a codex        # this project: .agents/skills/
+npx skills add Mariiiiiio/Gradatim --skill '*' -a codex -g     # every project: ~/.agents/skills/
+```
+
+Start a new Codex session after installing.
+
+</details>
+
+<details>
+<summary><b>Cursor</b>, Gemini CLI, GitHub Copilot and other Agent Skills hosts</summary>
+
+Pick the agent with `-a`, for example `-a cursor`, `-a gemini-cli` or `-a github-copilot`. Add `-g` to install for every project instead of the current one. Update later with `npx skills update`.
+
+</details>
+
+<details>
+<summary><b>Manual install</b> (any agent)</summary>
+
+```bash
+git clone https://github.com/Mariiiiiio/Gradatim.git
+cp -R Gradatim/skills/gradatim-* <skills directory>/
+```
+
+| Agent | User-level skills directory |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Codex | `~/.agents/skills/` |
+| Cursor | `~/.cursor/skills/` |
+| Gemini CLI | `~/.gemini/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` |
+
+</details>
+
+**Requirements.** Python 3.10 or later, with `pip install pyyaml jsonschema` for the generator. To run the generated platform: Docker, or your own MySQL 8 or PostgreSQL 16.
+
+### Use
+
+Ask in plain words, for example:
 
 > *"Build me a dependency platform for our warehouse network. Hubs feed distribution centers, which feed stores. Here are my spreadsheet's columns: …"*
 
